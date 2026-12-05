@@ -1,0 +1,408 @@
+{
+  "total": 50,
+  "correct": 42,
+  "accuracy": 0.84,
+  "missing_predictions": 0,
+  "results": [
+    {
+      "id": "test/augmented/0",
+      "references": [
+        "47"
+      ],
+      "prediction": "47",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/3",
+      "references": [
+        "11"
+      ],
+      "prediction": "11%",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/7",
+      "references": [
+        "2011"
+      ],
+      "prediction": "2011",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/11",
+      "references": [
+        "74"
+      ],
+      "prediction": "74",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/16",
+      "references": [
+        "524"
+      ],
+      "prediction": "524",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/19",
+      "references": [
+        "2.5"
+      ],
+      "prediction": "2.5",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/48",
+      "references": [
+        "Lidl"
+      ],
+      "prediction": "Lidl",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/50",
+      "references": [
+        "1.33"
+      ],
+      "prediction": "1.33",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/56",
+      "references": [
+        "Brazil"
+      ],
+      "prediction": "Brazil",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/73",
+      "references": [
+        "375967.8"
+      ],
+      "prediction": "375967.8",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/78",
+      "references": [
+        "40.13"
+      ],
+      "prediction": "40.1%",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/79",
+      "references": [
+        "25.9"
+      ],
+      "prediction": "25.9%",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/81",
+      "references": [
+        "54"
+      ],
+      "prediction": "54",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/85",
+      "references": [
+        "1625942"
+      ],
+      "prediction": "1625942",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/90",
+      "references": [
+        "3922"
+      ],
+      "prediction": "3922",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/94",
+      "references": [
+        "6750"
+      ],
+      "prediction": "6750",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/102",
+      "references": [
+        "519462"
+      ],
+      "prediction": "519462",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/104",
+      "references": [
+        "55937"
+      ],
+      "prediction": "55937",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/139",
+      "references": [
+        "114.7"
+      ],
+      "prediction": "114.7",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/140",
+      "references": [
+        "Newport"
+      ],
+      "prediction": "Marlboro",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/142",
+      "references": [
+        "5.4"
+      ],
+      "prediction": "5.4%",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/143",
+      "references": [
+        "15.61"
+      ],
+      "prediction": "15.8",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/148",
+      "references": [
+        "3.6"
+      ],
+      "prediction": "3.6",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/149",
+      "references": [
+        "Colombia"
+      ],
+      "prediction": "Colombia",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/150",
+      "references": [
+        "6607"
+      ],
+      "prediction": "6607",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/154",
+      "references": [
+        "85.1"
+      ],
+      "prediction": "85.1",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/158",
+      "references": [
+        "582"
+      ],
+      "prediction": "582",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/165",
+      "references": [
+        "6.92"
+      ],
+      "prediction": "6.92",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/167",
+      "references": [
+        "31731"
+      ],
+      "prediction": "31731",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/173",
+      "references": [
+        "51"
+      ],
+      "prediction": "51",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/189",
+      "references": [
+        "17.6"
+      ],
+      "prediction": "17.6",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/191",
+      "references": [
+        "Netherlands"
+      ],
+      "prediction": "Netherlands",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/204",
+      "references": [
+        "2601"
+      ],
+      "prediction": "2575",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/210",
+      "references": [
+        "924"
+      ],
+      "prediction": "924",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/212",
+      "references": [
+        "26.26"
+      ],
+      "prediction": "26.26",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/218",
+      "references": [
+        "0.3"
+      ],
+      "prediction": "0.3%",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/219",
+      "references": [
+        "26.22"
+      ],
+      "prediction": "26.22",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/221",
+      "references": [
+        "42.5"
+      ],
+      "prediction": "42.5",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/222",
+      "references": [
+        "2.5"
+      ],
+      "prediction": "4.5",
+      "correct": false
+    },
+    {
+      "id": "test/augmented/229",
+      "references": [
+        "7870"
+      ],
+      "prediction": "7870",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/236",
+      "references": [
+        "396.19"
+      ],
+      "prediction": "396.19",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/245",
+      "references": [
+        "1251.8"
+      ],
+      "prediction": "1251.8",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/248",
+      "references": [
+        "YouTube"
+      ],
+      "prediction": "YouTube",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/255",
+      "references": [
+        "Oceania"
+      ],
+      "prediction": "Oceania",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/260",
+      "references": [
+        "13.31"
+      ],
+      "prediction": "13.31",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/261",
+      "references": [
+        "32"
+      ],
+      "prediction": "32",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/267",
+      "references": [
+        "4522"
+      ],
+      "prediction": "4522",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/268",
+      "references": [
+        "2016"
+      ],
+      "prediction": "2016",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/271",
+      "references": [
+        "8.12"
+      ],
+      "prediction": "8.12",
+      "correct": true
+    },
+    {
+      "id": "test/augmented/273",
+      "references": [
+        "14.1"
+      ],
+      "prediction": "14.1 million",
+      "correct": false
+    }
+  ]
+}

@@ -235,7 +235,9 @@ def main():
         if args.max_pixels:
             size["longest_edge"] = args.max_pixels
         processor.image_processor.size = size
-    model = AutoModelForImageTextToText.from_pretrained(args.model_id, revision=revision, dtype=dtype)
+    model = AutoModelForImageTextToText.from_pretrained(
+        args.model_id, revision=revision, dtype=dtype, use_kernels=False
+    )
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, str(args.adapter))

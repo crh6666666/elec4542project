@@ -1,0 +1,17 @@
+{
+  "finished_at_utc": "2026-12-05T10:18:58.506015+00:00",
+  "config_hash": "c264ed41384fc766",
+  "expected_samples": 2500,
+  "records": 2500,
+  "ok": 2500,
+  "empty_answer": 0,
+  "error": 0,
+  "missing_records": 0,
+  "newly_run_this_invocation": 2500,
+  "model_load_seconds_this_invocation": 3.68,
+  "inference_loop_seconds_this_invocation_excluding_load": 585.12,
+  "sum_per_sample_latency_seconds": 562.34,
+  "mean_per_sample_latency_seconds": 0.225,
+  "peak_accelerator_memory_gb": 4.53,
+  "peak_memory_metric": "torch.cuda.max_memory_allocated"
+}

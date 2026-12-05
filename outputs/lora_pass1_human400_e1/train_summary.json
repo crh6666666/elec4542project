@@ -1,0 +1,62 @@
+{
+  "finished_at_utc": "2026-12-05T09:03:07.514351+00:00",
+  "optimizer_steps": 50,
+  "initial_val_loss": 0.31353,
+  "best_val_loss": 0.25385,
+  "train_seconds": 127.48,
+  "peak_accelerator_memory_gb": 16.59,
+  "best_adapter_dir": "/root/autodl-tmp/elec4542project/outputs/lora_pass1_human400_e1/best_adapter",
+  "last_adapter_dir": "/root/autodl-tmp/elec4542project/outputs/lora_pass1_human400_e1/last_adapter",
+  "history": [
+    {
+      "step": 0,
+      "epoch": 0,
+      "val_loss": 0.31353
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "train_loss": 0.52847,
+      "lr": 9.330127018922194e-05
+    },
+    {
+      "step": 20,
+      "epoch": 1,
+      "train_loss": 0.53805,
+      "lr": 6.91341716182545e-05
+    },
+    {
+      "step": 25,
+      "epoch": 1,
+      "val_loss": 0.25509
+    },
+    {
+      "step": 30,
+      "epoch": 1,
+      "train_loss": 0.42688,
+      "lr": 3.705904774487396e-05
+    },
+    {
+      "step": 40,
+      "epoch": 1,
+      "train_loss": 0.28994,
+      "lr": 1.0332332985438248e-05
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "train_loss": 0.43462,
+      "lr": 0.0
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "val_loss": 0.25385
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "val_loss": 0.25385
+    }
+  ]
+}

@@ -204,7 +204,9 @@ def main():
     run_dry_masking_check(processor, train_samples, args.prompt, args.enable_thinking, count=2)
 
     t_load = time.perf_counter()
-    model = AutoModelForImageTextToText.from_pretrained(args.model_id, revision=args.revision, dtype=dtype)
+    model = AutoModelForImageTextToText.from_pretrained(
+        args.model_id, revision=args.revision, dtype=dtype, use_kernels=False
+    )
     if args.gradient_checkpointing:
         model.gradient_checkpointing_enable()
         model.config.use_cache = False

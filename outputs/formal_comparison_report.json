@@ -1,0 +1,752 @@
+{
+  "overall": {
+    "total": 2500,
+    "baseline_correct": 1729,
+    "baseline_acc": 0.6916,
+    "finetuned_correct": 2130,
+    "finetuned_acc": 0.852,
+    "delta_acc": 0.1604,
+    "improved": 476,
+    "regressed": 75,
+    "both_correct": 1654,
+    "both_wrong": 295,
+    "sample_improved": [
+      {
+        "id": "test/human/5",
+        "imgname": "8127.png",
+        "query": "What is the difference between the highest and the lowest green bar??",
+        "ref": "6",
+        "base_pred": "23",
+        "ft_pred": "6"
+      },
+      {
+        "id": "test/human/14",
+        "imgname": "13750.png",
+        "query": "What's the percentage of U.S adults who refused?",
+        "ref": "2",
+        "base_pred": "2%",
+        "ft_pred": "2"
+      },
+      {
+        "id": "test/human/15",
+        "imgname": "13750.png",
+        "query": "Two segments have the same percentage value, what's that value?",
+        "ref": "2",
+        "base_pred": "2%",
+        "ft_pred": "2"
+      },
+      {
+        "id": "test/human/22",
+        "imgname": "1392.png",
+        "query": "Find missing data of the sequence 24, _ ,32, 33, 42?",
+        "ref": "29",
+        "base_pred": "68",
+        "ft_pred": "29"
+      },
+      {
+        "id": "test/human/25",
+        "imgname": "5831.png",
+        "query": "Is the largest segment greater than sum of all the other segments?",
+        "ref": "Yes",
+        "base_pred": "Yes. The largest segment (STEM, 52%) is greater than the sum of all other segments (17% + 11% +",
+        "ft_pred": "Yes"
+      },
+      {
+        "id": "test/human/27",
+        "imgname": "15948.png",
+        "query": "What's the difference in value of biggest and smallest segment?",
+        "ref": "77",
+        "base_pred": "67",
+        "ft_pred": "77"
+      },
+      {
+        "id": "test/human/49",
+        "imgname": "10505.png",
+        "query": "What is the ratio of the people who approve and those who dont about Putin's handling of Corruption?",
+        "ref": "2.13",
+        "base_pred": "62:29",
+        "ft_pred": "2.129032258"
+      },
+      {
+        "id": "test/human/53",
+        "imgname": "1362.png",
+        "query": "Is the median value of the light green bars greater than 45?",
+        "ref": "No",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/61",
+        "imgname": "4258.png",
+        "query": "What's the sum of median value of blue and green graph?",
+        "ref": "87.5",
+        "base_pred": "0",
+        "ft_pred": "88"
+      },
+      {
+        "id": "test/human/66",
+        "imgname": "4526.png",
+        "query": "Find missing value- 2.9, 2.9, 3.5, 4.5, 5.6, 6.6, 6.8?",
+        "ref": "4.1",
+        "base_pred": "2.9",
+        "ft_pred": "4.1"
+      },
+      {
+        "id": "test/human/76",
+        "imgname": "6734.png",
+        "query": "What is the total value of the More bar?",
+        "ref": "52",
+        "base_pred": "115",
+        "ft_pred": "52"
+      },
+      {
+        "id": "test/human/80",
+        "imgname": "4444.png",
+        "query": "What % of people say that everything possible should be done to make it easy to vote?",
+        "ref": "67",
+        "base_pred": "89",
+        "ft_pred": "67"
+      },
+      {
+        "id": "test/human/85",
+        "imgname": "936.png",
+        "query": "What is the ratio between good and bad in Total ?",
+        "ref": "0.484375",
+        "base_pred": "0.31",
+        "ft_pred": "0.461538462"
+      },
+      {
+        "id": "test/human/91",
+        "imgname": "14354115005935.png",
+        "query": "Is the average of two extreme values greater than the middle bar value?",
+        "ref": "No",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/93",
+        "imgname": "3921.png",
+        "query": "What are the sum vale of Major, Minor, and Not a factor in an Athletic ability group?",
+        "ref": "99",
+        "base_pred": "105",
+        "ft_pred": "99"
+      }
+    ],
+    "sample_regressed": [
+      {
+        "id": "test/human/7",
+        "imgname": "166.png",
+        "query": "Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong leader ?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/33",
+        "imgname": "5417.png",
+        "query": "Is the Not at all value of Use military force wisely more than Handle an international crisis?",
+        "ref": "No",
+        "base_pred": "No",
+        "ft_pred": "Yes"
+      },
+      {
+        "id": "test/human/36",
+        "imgname": "4178.png",
+        "query": "How many waited in Total for 10mins?",
+        "ref": "33",
+        "base_pred": "33",
+        "ft_pred": "14"
+      },
+      {
+        "id": "test/human/77",
+        "imgname": "6734.png",
+        "query": "Is the median value of all the leftmost bars greater than 50?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/86",
+        "imgname": "15008.png",
+        "query": "Which two values are same in the upper graph?",
+        "ref": "77",
+        "base_pred": "77",
+        "ft_pred": "[77, 77]"
+      },
+      {
+        "id": "test/human/106",
+        "imgname": "7246.png",
+        "query": "In the Men category, one data is 70%, What is the next data ??",
+        "ref": "28",
+        "base_pred": "28",
+        "ft_pred": "79"
+      },
+      {
+        "id": "test/human/108",
+        "imgname": "1304.png",
+        "query": "How many colors are used to represent the bar graph?",
+        "ref": "4",
+        "base_pred": "4",
+        "ft_pred": "5"
+      },
+      {
+        "id": "test/human/117",
+        "imgname": "4393.png",
+        "query": "Take the average of gray bars, multiply it by 2, is the result greater than the largest navy blue bar?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/148",
+        "imgname": "8131.png",
+        "query": "Which line has lower values across all years?",
+        "ref": "Favorable",
+        "base_pred": "Favorable",
+        "ft_pred": "Green"
+      },
+      {
+        "id": "test/human/159",
+        "imgname": "14518.png",
+        "query": "How many data points exceeds 50 value?",
+        "ref": "3",
+        "base_pred": "3",
+        "ft_pred": "2"
+      },
+      {
+        "id": "test/human/175",
+        "imgname": "12793.png",
+        "query": "Is the median of all three data values equal to 32?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/191",
+        "imgname": "7812.png",
+        "query": "Which age range is more likely to choose never?",
+        "ref": "65+",
+        "base_pred": "65+",
+        "ft_pred": "U.S. adults"
+      },
+      {
+        "id": "test/human/231",
+        "imgname": "12097783003404.png",
+        "query": "What's the average value of smallest two bar and longest two bar?",
+        "ref": "0.475",
+        "base_pred": "0.46",
+        "ft_pred": "0.535"
+      },
+      {
+        "id": "test/human/235",
+        "imgname": "14310721006300.png",
+        "query": "Find the two smallest values in the given chart and add them?",
+        "ref": "3.2",
+        "base_pred": "3.2",
+        "ft_pred": "3.4"
+      },
+      {
+        "id": "test/human/271",
+        "imgname": "29008706007362.png",
+        "query": "Does the sum of smallest two bar is greater then the value of largest bar?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      }
+    ]
+  },
+  "test_human": {
+    "total": 1250,
+    "baseline_correct": 705,
+    "baseline_acc": 0.564,
+    "finetuned_correct": 944,
+    "finetuned_acc": 0.7552,
+    "delta_acc": 0.1912,
+    "improved": 303,
+    "regressed": 64,
+    "both_correct": 641,
+    "both_wrong": 242,
+    "sample_improved": [
+      {
+        "id": "test/human/5",
+        "imgname": "8127.png",
+        "query": "What is the difference between the highest and the lowest green bar??",
+        "ref": "6",
+        "base_pred": "23",
+        "ft_pred": "6"
+      },
+      {
+        "id": "test/human/14",
+        "imgname": "13750.png",
+        "query": "What's the percentage of U.S adults who refused?",
+        "ref": "2",
+        "base_pred": "2%",
+        "ft_pred": "2"
+      },
+      {
+        "id": "test/human/15",
+        "imgname": "13750.png",
+        "query": "Two segments have the same percentage value, what's that value?",
+        "ref": "2",
+        "base_pred": "2%",
+        "ft_pred": "2"
+      },
+      {
+        "id": "test/human/22",
+        "imgname": "1392.png",
+        "query": "Find missing data of the sequence 24, _ ,32, 33, 42?",
+        "ref": "29",
+        "base_pred": "68",
+        "ft_pred": "29"
+      },
+      {
+        "id": "test/human/25",
+        "imgname": "5831.png",
+        "query": "Is the largest segment greater than sum of all the other segments?",
+        "ref": "Yes",
+        "base_pred": "Yes. The largest segment (STEM, 52%) is greater than the sum of all other segments (17% + 11% +",
+        "ft_pred": "Yes"
+      },
+      {
+        "id": "test/human/27",
+        "imgname": "15948.png",
+        "query": "What's the difference in value of biggest and smallest segment?",
+        "ref": "77",
+        "base_pred": "67",
+        "ft_pred": "77"
+      },
+      {
+        "id": "test/human/49",
+        "imgname": "10505.png",
+        "query": "What is the ratio of the people who approve and those who dont about Putin's handling of Corruption?",
+        "ref": "2.13",
+        "base_pred": "62:29",
+        "ft_pred": "2.129032258"
+      },
+      {
+        "id": "test/human/53",
+        "imgname": "1362.png",
+        "query": "Is the median value of the light green bars greater than 45?",
+        "ref": "No",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/61",
+        "imgname": "4258.png",
+        "query": "What's the sum of median value of blue and green graph?",
+        "ref": "87.5",
+        "base_pred": "0",
+        "ft_pred": "88"
+      },
+      {
+        "id": "test/human/66",
+        "imgname": "4526.png",
+        "query": "Find missing value- 2.9, 2.9, 3.5, 4.5, 5.6, 6.6, 6.8?",
+        "ref": "4.1",
+        "base_pred": "2.9",
+        "ft_pred": "4.1"
+      },
+      {
+        "id": "test/human/76",
+        "imgname": "6734.png",
+        "query": "What is the total value of the More bar?",
+        "ref": "52",
+        "base_pred": "115",
+        "ft_pred": "52"
+      },
+      {
+        "id": "test/human/80",
+        "imgname": "4444.png",
+        "query": "What % of people say that everything possible should be done to make it easy to vote?",
+        "ref": "67",
+        "base_pred": "89",
+        "ft_pred": "67"
+      },
+      {
+        "id": "test/human/85",
+        "imgname": "936.png",
+        "query": "What is the ratio between good and bad in Total ?",
+        "ref": "0.484375",
+        "base_pred": "0.31",
+        "ft_pred": "0.461538462"
+      },
+      {
+        "id": "test/human/91",
+        "imgname": "14354115005935.png",
+        "query": "Is the average of two extreme values greater than the middle bar value?",
+        "ref": "No",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/93",
+        "imgname": "3921.png",
+        "query": "What are the sum vale of Major, Minor, and Not a factor in an Athletic ability group?",
+        "ref": "99",
+        "base_pred": "105",
+        "ft_pred": "99"
+      }
+    ],
+    "sample_regressed": [
+      {
+        "id": "test/human/7",
+        "imgname": "166.png",
+        "query": "Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong leader ?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/33",
+        "imgname": "5417.png",
+        "query": "Is the Not at all value of Use military force wisely more than Handle an international crisis?",
+        "ref": "No",
+        "base_pred": "No",
+        "ft_pred": "Yes"
+      },
+      {
+        "id": "test/human/36",
+        "imgname": "4178.png",
+        "query": "How many waited in Total for 10mins?",
+        "ref": "33",
+        "base_pred": "33",
+        "ft_pred": "14"
+      },
+      {
+        "id": "test/human/77",
+        "imgname": "6734.png",
+        "query": "Is the median value of all the leftmost bars greater than 50?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/86",
+        "imgname": "15008.png",
+        "query": "Which two values are same in the upper graph?",
+        "ref": "77",
+        "base_pred": "77",
+        "ft_pred": "[77, 77]"
+      },
+      {
+        "id": "test/human/106",
+        "imgname": "7246.png",
+        "query": "In the Men category, one data is 70%, What is the next data ??",
+        "ref": "28",
+        "base_pred": "28",
+        "ft_pred": "79"
+      },
+      {
+        "id": "test/human/108",
+        "imgname": "1304.png",
+        "query": "How many colors are used to represent the bar graph?",
+        "ref": "4",
+        "base_pred": "4",
+        "ft_pred": "5"
+      },
+      {
+        "id": "test/human/117",
+        "imgname": "4393.png",
+        "query": "Take the average of gray bars, multiply it by 2, is the result greater than the largest navy blue bar?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/148",
+        "imgname": "8131.png",
+        "query": "Which line has lower values across all years?",
+        "ref": "Favorable",
+        "base_pred": "Favorable",
+        "ft_pred": "Green"
+      },
+      {
+        "id": "test/human/159",
+        "imgname": "14518.png",
+        "query": "How many data points exceeds 50 value?",
+        "ref": "3",
+        "base_pred": "3",
+        "ft_pred": "2"
+      },
+      {
+        "id": "test/human/175",
+        "imgname": "12793.png",
+        "query": "Is the median of all three data values equal to 32?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      },
+      {
+        "id": "test/human/191",
+        "imgname": "7812.png",
+        "query": "Which age range is more likely to choose never?",
+        "ref": "65+",
+        "base_pred": "65+",
+        "ft_pred": "U.S. adults"
+      },
+      {
+        "id": "test/human/231",
+        "imgname": "12097783003404.png",
+        "query": "What's the average value of smallest two bar and longest two bar?",
+        "ref": "0.475",
+        "base_pred": "0.46",
+        "ft_pred": "0.535"
+      },
+      {
+        "id": "test/human/235",
+        "imgname": "14310721006300.png",
+        "query": "Find the two smallest values in the given chart and add them?",
+        "ref": "3.2",
+        "base_pred": "3.2",
+        "ft_pred": "3.4"
+      },
+      {
+        "id": "test/human/271",
+        "imgname": "29008706007362.png",
+        "query": "Does the sum of smallest two bar is greater then the value of largest bar?",
+        "ref": "Yes",
+        "base_pred": "Yes",
+        "ft_pred": "No"
+      }
+    ]
+  },
+  "test_augmented": {
+    "total": 1250,
+    "baseline_correct": 1024,
+    "baseline_acc": 0.8192,
+    "finetuned_correct": 1186,
+    "finetuned_acc": 0.9488,
+    "delta_acc": 0.1296,
+    "improved": 173,
+    "regressed": 11,
+    "both_correct": 1013,
+    "both_wrong": 53,
+    "sample_improved": [
+      {
+        "id": "test/augmented/2",
+        "imgname": "multi_col_20436.png",
+        "query": "What percentage of the retail sales of jewelry, watches and accessories in Germany were online in 2013?",
+        "ref": "6.8",
+        "base_pred": "6.8%",
+        "ft_pred": "6.8"
+      },
+      {
+        "id": "test/augmented/3",
+        "imgname": "multi_col_20436.png",
+        "query": "What is the predicted increase in online sales of jewelry, watches and accessories in Germany by 2018?",
+        "ref": "11",
+        "base_pred": "11%",
+        "ft_pred": "11"
+      },
+      {
+        "id": "test/augmented/9",
+        "imgname": "multi_col_1536.png",
+        "query": "What percentage of male students achieved a C/4 grade or higher in 2020?",
+        "ref": "72.3",
+        "base_pred": "72.3%",
+        "ft_pred": "72.3"
+      },
+      {
+        "id": "test/augmented/12",
+        "imgname": "multi_col_41003.png",
+        "query": "How many journalists were murdered in 2020?",
+        "ref": "32",
+        "base_pred": "1",
+        "ft_pred": "32"
+      },
+      {
+        "id": "test/augmented/22",
+        "imgname": "multi_col_20741.png",
+        "query": "How many Swedish companies operated on the total market between 2011 and 2018?",
+        "ref": "315",
+        "base_pred": "361",
+        "ft_pred": "315"
+      },
+      {
+        "id": "test/augmented/25",
+        "imgname": "multi_col_1009.png",
+        "query": "Which company accounted for 15.4 percent of the global WFE market in 2020?",
+        "ref": "ASML",
+        "base_pred": "Lam Research",
+        "ft_pred": "ASML"
+      },
+      {
+        "id": "test/augmented/26",
+        "imgname": "multi_col_796.png",
+        "query": "How many restaurants were owned by Jack in the Box Inc. in 2020?",
+        "ref": "144",
+        "base_pred": "2097",
+        "ft_pred": "144"
+      },
+      {
+        "id": "test/augmented/53",
+        "imgname": "two_col_61188.png",
+        "query": "What was France's inflation rate in 2020?",
+        "ref": "0.5",
+        "base_pred": "0.5%",
+        "ft_pred": "0.5"
+      },
+      {
+        "id": "test/augmented/59",
+        "imgname": "two_col_83354.png",
+        "query": "Alibaba, Amazon, and eBay combined accounted for what percentage of the total internet retail market value share in Russia in 2018?",
+        "ref": "16",
+        "base_pred": "16%",
+        "ft_pred": "16"
+      },
+      {
+        "id": "test/augmented/67",
+        "imgname": "two_col_102435.png",
+        "query": "What percentage of Norwegians stated that the Stockholm attack did not create a bigger fear of terror attacks in their home country?",
+        "ref": "44.5",
+        "base_pred": "44.5%",
+        "ft_pred": "44.5"
+      },
+      {
+        "id": "test/augmented/68",
+        "imgname": "two_col_102898.png",
+        "query": "What percentage of Capri Holdings' Michael Kors segment generated in 2020?",
+        "ref": "74.82",
+        "base_pred": "74.82%",
+        "ft_pred": "74.82"
+      },
+      {
+        "id": "test/augmented/70",
+        "imgname": "two_col_104700.png",
+        "query": "What was the value of ROE in 2020?",
+        "ref": "15.7",
+        "base_pred": "15.7%",
+        "ft_pred": "15.7"
+      },
+      {
+        "id": "test/augmented/74",
+        "imgname": "two_col_2055.png",
+        "query": "What was the unemployment rate in Venezuela in 2020?",
+        "ref": "9.38",
+        "base_pred": "9.38%",
+        "ft_pred": "9.38"
+      },
+      {
+        "id": "test/augmented/76",
+        "imgname": "two_col_2138.png",
+        "query": "What percentage of the national gross domestic product was China's gross national debt in 2019?",
+        "ref": "57.05",
+        "base_pred": "57.05%",
+        "ft_pred": "57.05"
+      },
+      {
+        "id": "test/augmented/78",
+        "imgname": "two_col_22179.png",
+        "query": "How much of the total investment received by Mexico was from the manufacturing industry as of September 2020?",
+        "ref": "40.13",
+        "base_pred": "40.1%",
+        "ft_pred": "40.1"
+      }
+    ],
+    "sample_regressed": [
+      {
+        "id": "test/augmented/235",
+        "imgname": "two_col_103608.png",
+        "query": "As of 2020, how many enterprises had a turnover of more than five million British pounds?",
+        "ref": "5",
+        "base_pred": "5",
+        "ft_pred": "10"
+      },
+      {
+        "id": "test/augmented/283",
+        "imgname": "two_col_40306.png",
+        "query": "Which city had the second largest number of confirmed COVID-19 cases in Ukraine?",
+        "ref": "Kyiv",
+        "base_pred": "Kyiv",
+        "ft_pred": "Vinnytsia Oblast"
+      },
+      {
+        "id": "test/augmented/421",
+        "imgname": "multi_col_101225.png",
+        "query": "When did Moscow have the largest parc of HCVs?",
+        "ref": "May 2020",
+        "base_pred": "May 2020",
+        "ft_pred": "May 2019"
+      },
+      {
+        "id": "test/augmented/484",
+        "imgname": "multi_col_1130.png",
+        "query": "How many passengers were uplifted between 2008 and 2014?",
+        "ref": "8092208",
+        "base_pred": "8,200,000",
+        "ft_pred": "2100000"
+      },
+      {
+        "id": "test/augmented/620",
+        "imgname": "multi_col_80358.png",
+        "query": "In what country were 173 McColl's stores in operation in 2020?",
+        "ref": "Scotland",
+        "base_pred": "Scotland",
+        "ft_pred": "North West"
+      },
+      {
+        "id": "test/augmented/698",
+        "imgname": "two_col_171.png",
+        "query": "What was the average annual player salary for the 2019/2020 season?",
+        "ref": "8.73",
+        "base_pred": "8.73",
+        "ft_pred": "5.99"
+      },
+      {
+        "id": "test/augmented/733",
+        "imgname": "two_col_83138.png",
+        "query": "What was the revenue for the printing industry in the second quarter of 2015?",
+        "ref": "676411",
+        "base_pred": "670000",
+        "ft_pred": "599999"
+      },
+      {
+        "id": "test/augmented/793",
+        "imgname": "multi_col_20817.png",
+        "query": "How much was GameStop's net sales in Canada in dollars in 2020?",
+        "ref": "258.4",
+        "base_pred": "258.4",
+        "ft_pred": "344.2"
+      },
+      {
+        "id": "test/augmented/797",
+        "imgname": "two_col_4104.png",
+        "query": "What was Square's net revenue in the second quarter of 2020?",
+        "ref": "1923.63",
+        "base_pred": "1920",
+        "ft_pred": "940.2"
+      },
+      {
+        "id": "test/augmented/803",
+        "imgname": "multi_col_101074.png",
+        "query": "How many people commuted from the Flemish Region to the Brussels-Capital Region in 2018?",
+        "ref": "233851",
+        "base_pred": "233851",
+        "ft_pred": "251742"
+      },
+      {
+        "id": "test/augmented/1118",
+        "imgname": "two_col_2898.png",
+        "query": "What was the population of the world in 2019?",
+        "ref": "7.71",
+        "base_pred": "7.8",
+        "ft_pred": "8.1"
+      }
+    ]
+  },
+  "timing_and_memory": {
+    "baseline_infer_seconds": 480.38,
+    "baseline_mean_latency_s": 0.183,
+    "baseline_peak_vram_gb": 4.39,
+    "train_seconds": 2841.41,
+    "train_peak_vram_gb": 27.98,
+    "trainable_params": 15073280,
+    "trainable_pct": 0.6764,
+    "initial_val_loss": 0.38003,
+    "best_val_loss": 0.21447,
+    "finetuned_infer_seconds": 585.12,
+    "finetuned_mean_latency_s": 0.225,
+    "finetuned_peak_vram_gb": 4.53
+  }
+}

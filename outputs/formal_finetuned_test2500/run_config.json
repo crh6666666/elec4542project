@@ -1,0 +1,80 @@
+{
+  "created_at_utc": "2026-12-05T10:09:13.374537+00:00",
+  "config_hash": "c264ed41384fc766",
+  "model_id": "/root/autodl-tmp/models/Qwen3.5-2B",
+  "revision": "local",
+  "adapter": "outputs/formal_lora_qwen35_2b_10k_e1/best_adapter",
+  "adapter_sha256": "a97d6464b2c4128091290dcf4f21799c008e457a6d12562d246f10f7f5f09bc1",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "quantization": null,
+  "prompt": "Answer the question based on the chart. Return only the short answer.",
+  "user_text_template": "{prompt}\\nQuestion: {query}",
+  "message_layout": "single user turn: [image, text]; no system prompt",
+  "enable_thinking": false,
+  "image_settings": {
+    "image_processor_class": "Qwen2VLImageProcessor",
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "patch_size": 16,
+    "merge_size": 2,
+    "temporal_patch_size": 2,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "do_resize": true,
+    "input_conversion": "PIL.Image.open(path).convert('RGB'), no manual resizing"
+  },
+  "generation": {
+    "max_new_tokens": 32,
+    "do_sample": false,
+    "num_beams": 1,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "repetition_penalty": 1.0
+  },
+  "seed": 42,
+  "extraction_rule": "Decode generated tokens with skip_special_tokens=True; if '</think>' occurs keep only the text after the last '</think>'; take the first non-empty line; remove a leading 'Answer:' / 'Final answer:' prefix, surrounding markdown bold/backticks and quotes, and a single trailing period. An empty result is stored as prediction=null (status 'empty_answer') and is scored as wrong.",
+  "samples_file": "data/chartqa/splits/test.jsonl",
+  "samples_sha256": "e5d499b2f2e70f9470827a5ee68c9f2196ecc5fe967f56e952f211d29dd0c39f",
+  "num_samples": 2500,
+  "batch_size": 1,
+  "model_load_seconds": 3.68,
+  "system": {
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "python_executable": "/root/miniconda3/bin/python",
+    "system_memory_gb": 1007.5019607543945
+  },
+  "accelerator": {
+    "device": "cuda",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "total_memory_gb": 94.97,
+    "cuda_version": "12.8"
+  },
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "peft": "0.22.0",
+    "huggingface_hub": "2.6.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "Pillow": "13.0.0",
+    "datasets": "5.2.0",
+    "numpy": "2.3.2"
+  },
+  "command": "python run_inference.py --model-id /root/autodl-tmp/models/Qwen3.5-2B --revision local --adapter outputs/formal_lora_qwen35_2b_10k_e1/best_adapter --samples data/chartqa/splits/test.jsonl --output-dir outputs/formal_finetuned_test2500"
+}

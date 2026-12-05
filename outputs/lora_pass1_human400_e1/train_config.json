@@ -1,0 +1,63 @@
+{
+  "created_at_utc": "2026-12-05T09:00:49.744411+00:00",
+  "model_id": "/root/autodl-tmp/models/Qwen3.5-2B",
+  "revision": "local",
+  "train_file": "data/chartqa/splits/train_human.jsonl",
+  "train_sha256": "fff42113b3ba5fc39dffbb7049ad67deaa6dc32b03d9788d962eb4ebfd4a8e68",
+  "val_file": "data/chartqa/splits/val.jsonl",
+  "val_sha256": "531d834c175945315386fc01cf89e20e309864b9affd88a38fddbcb2de292f50",
+  "num_train_samples": 400,
+  "num_val_samples": 100,
+  "prompt": "Answer the question based on the chart. Return only the short answer.",
+  "enable_thinking": false,
+  "loss_masking": "answer-only (-100 on all prompt, image, and empty-<think> tokens)",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "epochs": 1,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.05,
+  "grad_accum": 8,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+    "linear_fc1",
+    "linear_fc2"
+  ],
+  "gradient_checkpointing": false,
+  "trainable_params": 15073280,
+  "total_params": 2228314944,
+  "trainable_pct": 0.6764,
+  "seed": 42,
+  "model_load_seconds": 3.08,
+  "system": {
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "python_executable": "/root/miniconda3/bin/python",
+    "system_memory_gb": 1007.5019607543945
+  },
+  "accelerator": {
+    "device": "cuda",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "total_memory_gb": 94.97,
+    "cuda_version": "12.8"
+  },
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "peft": "0.22.0",
+    "Pillow": "13.0.0",
+    "datasets": "5.2.0"
+  }
+}
