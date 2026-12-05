@@ -108,14 +108,56 @@ pip install -r requirements.txt
 
 ---
 
-## 5. 下一阶段：正式基线与 LoRA 微调入口
+## 5. 云端 NVIDIA GPU 一键执行流程（正式基线 + LoRA 微调）
 
-基于本次实测（`bfloat16` 推理占用 ~4.7 GB，单题约 2.8 s；注意 Mac 上无 `causal_conv1d` / `flash-linear-attention` CUDA 内核，训练强烈建议在 NVIDIA GPU 环境进行）：
+建议租用单卡 **24 GB 显存**（RTX 3090 / 4090 / L4 / A10）的 Ubuntu Linux GPU 实例（16 GB 显存可加 `--gradient-checkpointing`）：
 
-1. **补齐图像数据**：按 `data/chartqa/download_manifest.json` 对应 commit（`044eabfc306abfe9340c5741f0093aefc5973d06`）下载完整的 `train`、`val`、`test` 图表 PNG，并固化样本清单与随机种子。
-2. **正式基线评测**：在固定测试集（`test_human` + `test_augmented`，共 2,500 题，或按时间预算固定子集并记录抽样种子）上运行 `run_inference.py` + `score_chartqa.py`，保存预训练基线。
-3. **LoRA 微调（建议 NVIDIA GPU >= 16 GB VRAM，如 T4 / L4 / A10 / RTX 4060 Ti 16G+）**：
-   - 安装训练依赖：`peft`、`trl`（或自写 PyTorch/HF `Trainer` 循环），可选 `bitsandbytes`（仅在显存不足时使用 QLoRA，并保持微调前后评估精度可比）。
-   - 以视觉+语言投影层 LoRA（如 `q_proj, k_proj, v_proj, o_proj` 及可选视觉投影层）为起点，保持与推理一致的 `AutoProcessor` 图像处理和 `enable_thinking=False` 模板。
-   - 严格实现 **answer-only loss masking**：将 prompt 与图像 token 位置的 labels 设为 `-100`，仅在参考答案 token（及结束符）上计算交叉熵损失。
-   - 用 `val` 集选择学习率、epoch 和最佳 checkpoint；训练完成后，使用 `run_inference.py --adapter <checkpoint_dir>` 在完全相同的测试题、提示词和生成参数下重新评测，对比改善与退步案例。
+```bash
+# 1) 克隆仓库并安装环境
+git clone https://github.com/crh6666666/elec4542project.git
+cd elec4542project
+python3 -m venv .venv && source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt -r requirements-train.txt
+
+# 2) 下载并校验全部 20,882 张 ChartQA 图表 PNG（约 824 MB）
+python download_chartqa_images.py
+
+# 3) （可选）先验证 answer-only loss masking
+python train_lora.py --dry-run-masking --train-file data/chartqa/splits/train_human.jsonl
+
+# 4) 跑原版 Qwen3.5-2B 正式测试集基线（全量 2,500 题；想先快测可换 test_balanced500_seed42.jsonl）
+python run_inference.py \
+  --samples data/chartqa/splits/test.jsonl \
+  --output-dir outputs/baseline_test_full
+python score_chartqa.py \
+  --references data/chartqa/splits/test.jsonl \
+  --predictions outputs/baseline_test_full/predictions.jsonl \
+  --output outputs/baseline_test_full/score.json
+
+# 5) LoRA 小规模试跑（200 题，检查显存、速度与 loss 下降）
+python train_lora.py \
+  --train-file data/chartqa/splits/train_human.jsonl \
+  --val-file data/chartqa/splits/val.jsonl \
+  --max-train-samples 200 --max-val-samples 100 \
+  --epochs 1 --grad-accum 8 --gradient-checkpointing \
+  --output-dir outputs/lora_smoke
+
+# 6) 正式 LoRA 微调（示例：在 train_human 7,398 题上训练 2 epochs，按 val loss 保存 best_adapter）
+python train_lora.py \
+  --train-file data/chartqa/splits/train_human.jsonl \
+  --val-file data/chartqa/splits/val.jsonl \
+  --max-val-samples 300 --epochs 2 --lr 1e-4 --grad-accum 8 \
+  --lora-r 16 --lora-alpha 32 --gradient-checkpointing \
+  --output-dir outputs/lora_qwen35_2b_human_e2
+
+# 7) 用完全相同的测试集、提示词和生成参数评测微调模型
+python run_inference.py \
+  --samples data/chartqa/splits/test.jsonl \
+  --adapter outputs/lora_qwen35_2b_human_e2/best_adapter \
+  --output-dir outputs/finetuned_test_full
+python score_chartqa.py \
+  --references data/chartqa/splits/test.jsonl \
+  --predictions outputs/finetuned_test_full/predictions.jsonl \
+  --output outputs/finetuned_test_full/score.json
+```

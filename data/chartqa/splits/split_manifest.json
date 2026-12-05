@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "files": {
+    "train.jsonl": {
+      "count": 28299,
+      "sha256": "ed3cafb745aac75f3b9a6424f3e3159c80716d452ce1459d431ff28ba6646e81"
+    },
+    "train_human.jsonl": {
+      "count": 7398,
+      "sha256": "fff42113b3ba5fc39dffbb7049ad67deaa6dc32b03d9788d962eb4ebfd4a8e68"
+    },
+    "train_augmented.jsonl": {
+      "count": 20901,
+      "sha256": "1ec77788e437fe59e42c150fb5dc7a90c2a785cd1c78f790b5eff120182a1179"
+    },
+    "val.jsonl": {
+      "count": 1920,
+      "sha256": "531d834c175945315386fc01cf89e20e309864b9affd88a38fddbcb2de292f50"
+    },
+    "val_human.jsonl": {
+      "count": 960,
+      "sha256": "0fa8e5cb40faedee12395ee6cab44bcf06f45719e81926fe71be342705daa134"
+    },
+    "val_augmented.jsonl": {
+      "count": 960,
+      "sha256": "b40ee2f3a2bf7af758c2ed59371336ab57c054556e30bf207d338b33b318492d"
+    },
+    "test.jsonl": {
+      "count": 2500,
+      "sha256": "e5d499b2f2e70f9470827a5ee68c9f2196ecc5fe967f56e952f211d29dd0c39f"
+    },
+    "test_human.jsonl": {
+      "count": 1250,
+      "sha256": "42edc910b136ac9b6475a055851dd9d8a088f2023d3f95f782c5e007dc901321"
+    },
+    "test_augmented.jsonl": {
+      "count": 1250,
+      "sha256": "116ddfc89fc9296f985f730f7deedb7a718fd3969ab666b1db1446b9829113ef"
+    },
+    "test_balanced500_seed42.jsonl": {
+      "count": 500,
+      "sampling": "250 human + 250 augmented from official test, random.Random(42)",
+      "sha256": "0b12aab2a0f5c640c1e831a75ca4d4a62d388ade0b17ae7310901ab4d0ac9490"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Extra dependencies for LoRA fine-tuning (install on top of requirements.txt)
+peft>=0.14.0

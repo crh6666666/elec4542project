@@ -12,6 +12,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Full ChartQA images (downloaded via download_chartqa_images.py; the 5 tracked practice PNGs stay tracked)
+data/chartqa/images/
+
 # Model weights & training checkpoints (keep small metadata/logs, ignore large binaries)
 *.safetensors
 *.bin
