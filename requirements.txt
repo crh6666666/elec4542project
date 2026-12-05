@@ -1,0 +1,13 @@
+# Verified on macOS 14.6.1 (Apple M3, 16 GB), Python 3.12.3, 2026-12-05.
+# Data preparation (original pins, unchanged)
+datasets==5.2.0
+Pillow==13.0.0
+# Model inference (Qwen/Qwen3.5-2B needs a recent transformers with qwen3_5 support)
+transformers==5.26.0
+accelerate==1.16.0
+huggingface_hub==2.4.0
+# torch 2.15.0 crashes on macOS 14 MPS (missing MPSNDArray arrayViewWithShape:strides:,
+# a macOS 15+ API). 2.14.1 works on MPS. On Linux/Windows CUDA, install the CUDA build
+# of the same version from https://pytorch.org/get-started/locally/.
+torch==2.14.1
+torchvision==0.29.1

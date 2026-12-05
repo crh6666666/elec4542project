@@ -1,0 +1,17 @@
+{
+  "finished_at_utc": "2026-12-05T06:31:57.919853+00:00",
+  "config_hash": "c66656922aad305f",
+  "expected_samples": 1,
+  "records": 1,
+  "ok": 1,
+  "empty_answer": 0,
+  "error": 0,
+  "missing_records": 0,
+  "newly_run_this_invocation": 1,
+  "model_load_seconds_this_invocation": 13.98,
+  "inference_loop_seconds_this_invocation_excluding_load": 14.67,
+  "sum_per_sample_latency_seconds": 14.67,
+  "mean_per_sample_latency_seconds": 14.669,
+  "peak_accelerator_memory_gb": 4.66,
+  "peak_memory_metric": "max torch.mps.driver_allocated_memory after each sample"
+}

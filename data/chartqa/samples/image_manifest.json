@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/vis-nlp/ChartQA",
+  "commit": "044eabfc306abfe9340c5741f0093aefc5973d06",
+  "source_directory": "ChartQA Dataset/train/png",
+  "sha256": {
+    "10095.png": "3154fa367ae411f891b49c813467e41dadf57c603a2e315723eaef9a1564d8a5",
+    "10149.png": "2833fc744dc919338dc5fab2ec326b8e0b09fef858060feb7707b26ce31a6305",
+    "10154.png": "19e9143ad741d98dbdbcdad81d2f50946bc38658d305bfdc99fc1a737634b761",
+    "10183.png": "44a30dd232a3c3369259832f6fc2cff6014de73a6e2293d9d26dbde8d13247a9",
+    "10184.png": "fcf8c5de2bdc5fd9369b0efd030d9102d03ea8293a49f39665dfb892f39b52d8"
+  }
+}

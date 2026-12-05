@@ -1,0 +1,88 @@
+{
+  "total": 10,
+  "correct": 7,
+  "accuracy": 0.7,
+  "missing_predictions": 1,
+  "results": [
+    {
+      "id": "train/human/0",
+      "references": [
+        "Yes"
+      ],
+      "prediction": "yes",
+      "correct": true
+    },
+    {
+      "id": "train/human/1",
+      "references": [
+        "6"
+      ],
+      "prediction": "6",
+      "correct": true
+    },
+    {
+      "id": "train/human/2",
+      "references": [
+        "2014"
+      ],
+      "prediction": "2014",
+      "correct": true
+    },
+    {
+      "id": "train/human/3",
+      "references": [
+        "95"
+      ],
+      "prediction": "95",
+      "correct": true
+    },
+    {
+      "id": "train/human/4",
+      "references": [
+        "2012"
+      ],
+      "prediction": "2012",
+      "correct": true
+    },
+    {
+      "id": "train/human/5",
+      "references": [
+        "99"
+      ],
+      "prediction": "99",
+      "correct": true
+    },
+    {
+      "id": "train/human/6",
+      "references": [
+        "1"
+      ],
+      "prediction": "1",
+      "correct": true
+    },
+    {
+      "id": "train/human/7",
+      "references": [
+        "2015"
+      ],
+      "prediction": "unknown",
+      "correct": false
+    },
+    {
+      "id": "train/human/8",
+      "references": [
+        "Unfavorable"
+      ],
+      "prediction": "Favorable",
+      "correct": false
+    },
+    {
+      "id": "train/human/9",
+      "references": [
+        "49"
+      ],
+      "prediction": null,
+      "correct": false
+    }
+  ]
+}

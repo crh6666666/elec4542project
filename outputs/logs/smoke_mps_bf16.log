@@ -1,0 +1,74 @@
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights: 100%|██████████| 617/617 [00:00<00:00, 7692.79it/s]
+*** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[MPSNDArray arrayViewWithShape:strides:]: unrecognized selector sent to instance 0x10c7f2750'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001980aa2ec __exceptionPreprocess + 176
+	1   libobjc.A.dylib                     0x0000000197b8e158 objc_exception_throw + 60
+	2   CoreFoundation                      0x000000019815c56c -[NSObject(NSObject) __retain_OA] + 0
+	3   CoreFoundation                      0x0000000198013f3c ___forwarding___ + 1580
+	4   CoreFoundation                      0x0000000198013850 _CF_forwarding_prep_0 + 96
+	5   libtorch_cpu.dylib                  0x000000031dc8b6bc _ZN2at6native3mps20getStridedMPSNDArrayERKNS_10TensorBaseEP10MPSNDArray + 924
+	6   libtorch_cpu.dylib                  0x000000031dc8c534 _ZN2at6native3mps11PlaceholderC2EP14MPSGraphTensorRKNS_6TensorEP7NSArrayIP8NSNumberEb11MPSDataTypeb + 1664
+	7   libtorch_cpu.dylib                  0x000000031dd2c180 _ZN2at6native21structured_mm_out_mps4implERKNS_6TensorES4_S4_ + 1288
+	8   libtorch_cpu.dylib                  0x000000031add1d98 _ZN2at12_GLOBAL__N_114wrapper_MPS_mmERKNS_6TensorES3_ + 96
+	9   libtorch_cpu.dylib                  0x000000031a28cc1c _ZN2at4_ops2mm4callERKNS_6TensorES4_ + 308
+	10  libtorch_cpu.dylib                  0x000000031972d268 _ZN2at6native6matmulERKNS_6TensorES3_ + 56
+	11  libtorch_cpu.dylib                  0x000000031a3d6cc0 _ZN2at4_ops6matmul4callERKNS_6TensorES4_ + 308
+	12  libtorch_cpu.dylib                  0x000000031dcc7f18 _ZN2at6nativeL21_mps_convolution_implERKNS_6TensorES3_RKNSt3__18optionalIS1_EEN3c108ArrayRefIxEESB_SB_xNS5_ISB_EE + 7660
+	13  libtorch_cpu.dylib                  0x000000031dcc6120 _ZN2at6native16_mps_convolutionERKNS_6TensorES3_RKNSt3__18optionalIS1_EEN3c108ArrayRefIxEESB_SB_x + 76
+	14  libtorch_cpu.dylib                  0x000000031adcff88 _ZN3c104impl28wrap_kernel_functor_unboxed_INS0_6detail24WrapFunctionIntoFunctor_INS_26CompileTimeFunctionPointerIFN2at6TensorERKS6_S8_RKNSt3__18optionalIS6_EENS_8ArrayRefINS_6SymIntEEESG_SG_SF_EX	15  libtorch_cpu.dylib                  0x0000000319f350c0 _ZN2at4_ops16_mps_convolution4callERKNS_6TensorES4_RKNSt3__18optionalIS2_EEN3c108ArrayRefINSA_6SymIntEEESD_SD_SC_ + 420
+	16  libtorch_cpu.dylib                  0x000000031962b2dc _ZN2at16_mps_convolutionERKNS_6TensorES2_RKNSt3__18optionalIS0_EEN3c108ArrayRefIxEESA_SA_x + 264
+	17  libtorch_cpu.dylib                  0x0000000319626250 _ZN2at6native12_convolutionERKNS_6TensorES3_RKNSt3__18optionalIS1_EEN3c108ArrayRefIxEESB_SB_bSB_xbbbb + 3892
+	18  libtorch_cpu.dylib                  0x000000031a7b4c6c _ZN3c104impl28wrap_kernel_functor_unboxed_INS0_6detail24WrapFunctionIntoFunctor_INS_26CompileTimeFunctionPointerIFN2at6TensorERKS6_S8_RKNSt3__18optionalIS6_EENS_8ArrayRefINS_6SymIntEEESG_SG_bSG_S	19  libtorch_cpu.dylib                  0x0000000319d379bc _ZN2at4_ops12_convolution4callERKNS_6TensorES4_RKNSt3__18optionalIS2_EEN3c108ArrayRefINSA_6SymIntEEESD_SD_bSD_SC_bbbb + 520
+	20  libtorch_cpu.dylib                  0x000000031961b1ac _ZN2at12_convolutionERKNS_6TensorES2_RKNSt3__18optionalIS0_EEN3c108ArrayRefIxEESA_SA_bSA_xbbbb + 344
+	21  libtorch_cpu.dylib                  0x000000031961afb4 _ZN2at6native11convolutionERKNS_6TensorES3_RKNSt3__18optionalIS1_EEN3c108ArrayRefIxEESB_SB_bSB_x + 324
+	22  libtorch_cpu.dylib                  0x000000031a7abbc8 _ZN3c104impl28wrap_kernel_functor_unboxed_INS0_6detail24WrapFunctionIntoFunctor_INS_26CompileTimeFunctionPointerIFN2at6TensorERKS6_S8_RKNSt3__18optionalIS6_EENS_8ArrayRefINS_6SymIntEEESG_SG_bSG_S	23  libtorch_cpu.dylib                  0x0000000319d319c8 _ZN2at4_ops11convolution4callERKNS_6TensorES4_RKNSt3__18optionalIS2_EEN3c108ArrayRefINSA_6SymIntEEESD_SD_bSD_SC_ + 468
+	24  libtorch_cpu.dylib                  0x000000031961627c _ZN2at6native13conv3d_symintERKNS_6TensorES3_RKNSt3__18optionalIS1_EEN3c108ArrayRefINS9_6SymIntEEESC_SC_SB_ + 712
+	25  libtorch_cpu.dylib                  0x000000031a8fd214 _ZN3c104impl28wrap_kernel_functor_unboxed_INS0_6detail24WrapFunctionIntoFunctor_INS_26CompileTimeFunctionPointerIFN2at6TensorERKS6_S8_RKNSt3__18optionalIS6_EENS_8ArrayRefINS_6SymIntEEESG_SG_SF_EX	26  libtorch_cpu.dylib                  0x000000031a262dd0 _ZN2at4_ops6conv3d4callERKNS_6TensorES4_RKNSt3__18optionalIS2_EEN3c108ArrayRefINSA_6SymIntEEESD_SD_SC_ + 420
+	27  libtorch_python.dylib               0x00000001066655f4 _ZN5torch8autogradL18THPVariable_conv3dEP7_objectS2_S2_ + 1416
+	28  Python                              0x0000000103ef2a0c cfunction_call + 72
+	29  Python                              0x0000000103e83e18 _PyObject_MakeTpCall + 128
+	30  Python                              0x0000000103fc8ff8 _PyEval_EvalFrameDefault + 47004
+	31  Python                              0x0000000103e87e70 method_vectorcall + 180
+	32  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	33  Python                              0x0000000103e87e70 method_vectorcall + 180
+	34  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	35  Python                              0x0000000103e83b9c _PyObject_FastCallDictTstate + 96
+	36  Python                              0x0000000103f1eeac slot_tp_call + 208
+	37  Python                              0x0000000103e83e18 _PyObject_MakeTpCall + 128
+	38  Python                              0x0000000103fc8ff8 _PyEval_EvalFrameDefault + 47004
+	39  Python                              0x0000000103e87e70 method_vectorcall + 180
+	40  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	41  Python                              0x0000000103e87e70 method_vectorcall + 180
+	42  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	43  Python                              0x0000000103e83b9c _PyObject_FastCallDictTstate + 96
+	44  Python                              0x0000000103f1eeac slot_tp_call + 208
+	45  Python                              0x0000000103e83e18 _PyObject_MakeTpCall + 128
+	46  Python                              0x0000000103fc8ff8 _PyEval_EvalFrameDefault + 47004
+	47  Python                              0x0000000103e87eec method_vectorcall + 304
+	48  Python                              0x0000000103e84dd8 _PyObject_Call + 280
+	49  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	50  Python                              0x0000000103e87eec method_vectorcall + 304
+	51  Python                              0x0000000103e84dd8 _PyObject_Call + 280
+	52  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	53  Python                              0x0000000103e83c0c _PyObject_FastCallDictTstate + 208
+	54  Python                              0x0000000103f1eeac slot_tp_call + 208
+	55  Python                              0x0000000103e84d64 _PyObject_Call + 164
+	56  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	57  Python                              0x0000000103e87eec method_vectorcall + 304
+	58  Python                              0x0000000103e84dd8 _PyObject_Call + 280
+	59  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	60  Python                              0x0000000103e87eec method_vectorcall + 304
+	61  Python                              0x0000000103e84dd8 _PyObject_Call + 280
+	62  Python                              0x0000000103fcad24 _PyEval_EvalFrameDefault + 54472
+	63  Python                              0x0000000103fbd4c0 PyEval_EvalCode + 304
+	64  Python                              0x000000010403d6ec run_mod + 176
+	65  Python                              0x000000010403c77c pyrun_file + 148
+	66  Python                              0x000000010403b6e0 _PyRun_SimpleFileObject + 304
+	67  Python                              0x000000010403b350 _PyRun_AnyFileObject + 248
+	68  Python                              0x0000000104069878 pymain_run_file_obj + 220
+	69  Python                              0x00000001040695b8 pymain_run_file + 72
+	70  Python       
+libc++abi: terminating due to uncaught exception of type NSException
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

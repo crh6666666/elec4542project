@@ -1,0 +1,22 @@
+# Python virtual environments & caches
+.venv/
+.venv_*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Model weights & training checkpoints (keep small metadata/logs, ignore large binaries)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+wandb/

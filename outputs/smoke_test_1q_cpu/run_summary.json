@@ -1,0 +1,17 @@
+{
+  "finished_at_utc": "2026-12-05T06:30:40.048752+00:00",
+  "config_hash": "fb9b4dd418fa7e76",
+  "expected_samples": 1,
+  "records": 1,
+  "ok": 1,
+  "empty_answer": 0,
+  "error": 0,
+  "missing_records": 0,
+  "newly_run_this_invocation": 1,
+  "model_load_seconds_this_invocation": 0.7,
+  "inference_loop_seconds_this_invocation_excluding_load": 29.78,
+  "sum_per_sample_latency_seconds": 29.78,
+  "mean_per_sample_latency_seconds": 29.781,
+  "peak_accelerator_memory_gb": null,
+  "peak_memory_metric": null
+}

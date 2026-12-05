@@ -1,0 +1,32 @@
+[
+  {
+    "id": "train/human/0",
+    "type": "Yes/no question",
+    "analysis": "The green Favorable line is labeled 38 in 2015, matching the question, so the answer is Yes. The orange line represents Unfavorable and has a value of 54 in 2015.",
+    "author": "AI example checked against chart"
+  },
+  {
+    "id": "train/human/1",
+    "type": "Counting",
+    "analysis": "Read the orange Unfavorable line. The values below 40 occur in 2005, 2006, 2007, 2009, 2010 and 2011. Their values are 35, 29, 39, 38, 36 and 36, giving 6 points. The values in 2008 and 2012 are 42 and 40, respectively, so neither qualifies.",
+    "author": "AI example checked against chart"
+  },
+  {
+    "id": "train/human/3",
+    "type": "Sum",
+    "analysis": "The question asks about Favorable. The green line has values of 51 in 2014 and 44 in 2015, so 51 + 44 = 95. Identify the series by its label, then read the years and values.",
+    "author": "AI example checked against chart"
+  },
+  {
+    "id": "train/human/4",
+    "type": "Find the year",
+    "analysis": "Locate the green Making progress line. Its values from 2011 to 2015 are 45, 47, 37, 45 and 39. The value 47 corresponds to 2012.",
+    "author": "AI example checked against chart"
+  },
+  {
+    "id": "train/human/5",
+    "type": "Sum across series",
+    "analysis": "For 2011, read Making progress = 45, Losing ground = 29 and Same = 25. Using the labeled values, the total is 45 + 29 + 25 = 99.",
+    "author": "AI example checked against chart"
+  }
+]

@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights: 100%|██████████| 617/617 [00:00<00:00, 7519.71it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[1/10] train/human/0 status=ok pred='Yes' raw='Yes\n' 6.143s
+[2/10] train/human/1 status=ok pred='5' raw='5\n' 2.864s
+[3/10] train/human/2 status=ok pred='2014' raw='2014\n' 2.881s
+[4/10] train/human/3 status=ok pred='103' raw='103\n' 2.503s
+[5/10] train/human/4 status=ok pred='2012' raw='2012\n' 3.799s
+[6/10] train/human/5 status=ok pred='109' raw='109\n' 2.433s
+[7/10] train/human/6 status=ok pred='2' raw='2\n' 1.579s
+[8/10] train/human/7 status=ok pred='2015' raw='2015\n' 2.168s
+[9/10] train/human/8 status=ok pred='Unfavorable' raw='Unfavorable\n' 1.563s
+[10/10] train/human/9 status=ok pred='10' raw='10\n' 1.656s
+{
+  "finished_at_utc": "2026-12-05T06:32:53.825394+00:00",
+  "config_hash": "c66656922aad305f",
+  "expected_samples": 10,
+  "records": 10,
+  "ok": 10,
+  "empty_answer": 0,
+  "error": 0,
+  "missing_records": 0,
+  "newly_run_this_invocation": 10,
+  "model_load_seconds_this_invocation": 15.4,
+  "inference_loop_seconds_this_invocation_excluding_load": 27.68,
+  "sum_per_sample_latency_seconds": 27.59,
+  "mean_per_sample_latency_seconds": 2.759,
+  "peak_accelerator_memory_gb": 4.66,
+  "peak_memory_metric": "max torch.mps.driver_allocated_memory after each sample"
+}

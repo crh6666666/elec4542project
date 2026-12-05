@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/vis-nlp/ChartQA",
+  "commit": "044eabfc306abfe9340c5741f0093aefc5973d06",
+  "downloaded_at_utc": "2026-11-23T07:33:57.291057+00:00",
+  "contents": "Original question-answer annotations and readable text exports. Images are referenced by filename.",
+  "files": [
+    {
+      "filename": "raw/train_human.json",
+      "url": "https://raw.githubusercontent.com/vis-nlp/ChartQA/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/train/train_human.json",
+      "records": 7398,
+      "sha256": "4eaaa03e406dbbbe43caff925dbec9930b87fadba960f1c2ab30a5def287c384"
+    },
+    {
+      "filename": "raw/train_augmented.json",
+      "url": "https://raw.githubusercontent.com/vis-nlp/ChartQA/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/train/train_augmented.json",
+      "records": 20901,
+      "sha256": "77342d8527d2a194a6011ce3f4389ea32d9c50cfe60b10c74dbe1cd2e49724da"
+    },
+    {
+      "filename": "raw/val_human.json",
+      "url": "https://raw.githubusercontent.com/vis-nlp/ChartQA/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/val/val_human.json",
+      "records": 960,
+      "sha256": "e297ce5b38b4ab79bd0e22a93eb19a65cb89f9bd07ce886cb78f2e333fb0ba14"
+    },
+    {
+      "filename": "raw/val_augmented.json",
+      "url": "https://raw.githubusercontent.com/vis-nlp/ChartQA/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/val/val_augmented.json",
+      "records": 960,
+      "sha256": "cafc675781fba27282b78cab40eb49b77a5bf890ef1e89294bb67c994bdfde47"
+    },
+    {
+      "filename": "raw/test_human.json",
+      "url": "https://raw.githubusercontent.com/vis-nlp/ChartQA/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_human.json",
+      "records": 1250,
+      "sha256": "5fba61b508a96b85cd5906bb14adfc1ba552bdcf88ac568ed6e2f79dcf0460b7"
+    },
+    {
+      "filename": "raw/test_augmented.json",
+      "url": "https://raw.githubusercontent.com/vis-nlp/ChartQA/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/test_augmented.json",
+      "records": 1250,
+      "sha256": "9df43a15e93ecb8496c3e5dc23f6a733cfeccac838ab41126ab56576b9305de1"
+    }
+  ],
+  "split_counts": {
+    "train": 28299,
+    "val": 1920,
+    "test": 2500
+  }
+}

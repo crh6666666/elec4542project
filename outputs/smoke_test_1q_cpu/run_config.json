@@ -1,0 +1,78 @@
+{
+  "created_at_utc": "2026-12-05T06:30:10.221647+00:00",
+  "config_hash": "fb9b4dd418fa7e76",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "adapter": null,
+  "adapter_sha256": null,
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "quantization": null,
+  "prompt": "Answer the question based on the chart. Return only the short answer.",
+  "user_text_template": "{prompt}\\nQuestion: {query}",
+  "message_layout": "single user turn: [image, text]; no system prompt",
+  "enable_thinking": false,
+  "image_settings": {
+    "image_processor_class": "Qwen2VLImageProcessor",
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "patch_size": 16,
+    "merge_size": 2,
+    "temporal_patch_size": 2,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "do_resize": true,
+    "input_conversion": "PIL.Image.open(path).convert('RGB'), no manual resizing"
+  },
+  "generation": {
+    "max_new_tokens": 32,
+    "do_sample": false,
+    "num_beams": 1,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "repetition_penalty": 1.0
+  },
+  "seed": 42,
+  "extraction_rule": "Decode generated tokens with skip_special_tokens=True; if '</think>' occurs keep only the text after the last '</think>'; take the first non-empty line; remove a leading 'Answer:' / 'Final answer:' prefix, surrounding markdown bold/backticks and quotes, and a single trailing period. An empty result is stored as prediction=null (status 'empty_answer') and is scored as wrong.",
+  "samples_file": "data/chartqa/samples/train_first10.jsonl",
+  "samples_sha256": "2775cd06d8d8e955d017e8a7455a1c3abef0098360ab88509fb1733b463f7e64",
+  "num_samples": 1,
+  "batch_size": 1,
+  "model_load_seconds": 0.7,
+  "system": {
+    "platform": "macOS-14.6.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.3",
+    "python_executable": "/Users/chenruihan/Desktop/elec4542project/.venv/bin/python",
+    "cpu": "Apple M3",
+    "system_memory_gb": 16.0
+  },
+  "accelerator": {
+    "device": "cpu"
+  },
+  "packages": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "peft": null,
+    "huggingface_hub": "2.4.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "Pillow": "13.0.0",
+    "datasets": "5.2.0",
+    "numpy": "2.5.5"
+  },
+  "command": "python run_inference.py --output-dir outputs/smoke_test_1q_cpu --limit 1 --device cpu --revision 15852e8c16360a2fea060d615a32b45270f8a8fc --show-prompt"
+}
