@@ -1,0 +1,740 @@
+{
+  "models": {
+    "original_qwen35_2b": {
+      "overall": {
+        "total": 2500,
+        "correct": 1729,
+        "incorrect": 771,
+        "accuracy": 0.6916
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 705,
+        "incorrect": 545,
+        "accuracy": 0.564
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1024,
+        "incorrect": 226,
+        "accuracy": 0.8192
+      },
+      "mean_latency_s": 0.183,
+      "peak_infer_vram_gb": 4.39,
+      "train_seconds": 0.0,
+      "best_val_loss": 0.38003
+    },
+    "lora_10k_1epoch": {
+      "overall": {
+        "total": 2500,
+        "correct": 2130,
+        "incorrect": 370,
+        "accuracy": 0.852
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 944,
+        "incorrect": 306,
+        "accuracy": 0.7552
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1186,
+        "incorrect": 64,
+        "accuracy": 0.9488
+      },
+      "mean_latency_s": 0.225,
+      "peak_infer_vram_gb": 4.53,
+      "train_seconds": 2841.41,
+      "peak_train_vram_gb": 27.98,
+      "best_val_loss": 0.21447
+    },
+    "lora_10k_2epochs": {
+      "overall": {
+        "total": 2500,
+        "correct": 2118,
+        "incorrect": 382,
+        "accuracy": 0.8472
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 930,
+        "incorrect": 320,
+        "accuracy": 0.744
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1188,
+        "incorrect": 62,
+        "accuracy": 0.9504
+      },
+      "mean_latency_s": 0.272,
+      "peak_infer_vram_gb": 4.53,
+      "train_seconds": 5209.33,
+      "peak_train_vram_gb": 27.98,
+      "best_val_loss": 0.21354
+    }
+  },
+  "diffs": {
+    "e2_vs_base_overall": {
+      "improved": 463,
+      "regressed": 74,
+      "net_change": 389,
+      "sample_improved": [
+        {
+          "id": "test/human/5",
+          "imgname": "8127.png",
+          "query": "What is the difference between the highest and the lowest green bar??",
+          "ref": "6",
+          "before": "23",
+          "after": "6"
+        },
+        {
+          "id": "test/human/14",
+          "imgname": "13750.png",
+          "query": "What's the percentage of U.S adults who refused?",
+          "ref": "2",
+          "before": "2%",
+          "after": "2"
+        },
+        {
+          "id": "test/human/15",
+          "imgname": "13750.png",
+          "query": "Two segments have the same percentage value, what's that value?",
+          "ref": "2",
+          "before": "2%",
+          "after": "2"
+        },
+        {
+          "id": "test/human/22",
+          "imgname": "1392.png",
+          "query": "Find missing data of the sequence 24, _ ,32, 33, 42?",
+          "ref": "29",
+          "before": "68",
+          "after": "29"
+        },
+        {
+          "id": "test/human/25",
+          "imgname": "5831.png",
+          "query": "Is the largest segment greater than sum of all the other segments?",
+          "ref": "Yes",
+          "before": "Yes. The largest segment (STEM, 52%) is greater than the sum of all other segments (17% + 11% +",
+          "after": "Yes"
+        },
+        {
+          "id": "test/human/27",
+          "imgname": "15948.png",
+          "query": "What's the difference in value of biggest and smallest segment?",
+          "ref": "77",
+          "before": "67",
+          "after": "77"
+        },
+        {
+          "id": "test/human/38",
+          "imgname": "8597.png",
+          "query": "How many categories are there in the chart??",
+          "ref": "4",
+          "before": "3",
+          "after": "4"
+        },
+        {
+          "id": "test/human/41",
+          "imgname": "2070.png",
+          "query": "What is the product of the smallest value on the blue bar and the smallest value on the upper bar?",
+          "ref": "96",
+          "before": "8",
+          "after": "96"
+        },
+        {
+          "id": "test/human/63",
+          "imgname": "11128.png",
+          "query": "What is the average of last four countries data?",
+          "ref": "50.25",
+          "before": "62.5",
+          "after": "48.5"
+        },
+        {
+          "id": "test/human/66",
+          "imgname": "4526.png",
+          "query": "Find missing value- 2.9, 2.9, 3.5, 4.5, 5.6, 6.6, 6.8?",
+          "ref": "4.1",
+          "before": "2.9",
+          "after": "4.1"
+        }
+      ],
+      "sample_regressed": [
+        {
+          "id": "test/human/7",
+          "imgname": "166.png",
+          "query": "Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong leader ?",
+          "ref": "Yes",
+          "before": "Yes",
+          "after": "No"
+        },
+        {
+          "id": "test/human/35",
+          "imgname": "OECD_SECONDARY_GRADUATION_RATE_ESP_ITA_MEX_000019.png",
+          "query": "Which line remains all time lower than the other two?",
+          "ref": "Mexico",
+          "before": "Mexico",
+          "after": "blue"
+        },
+        {
+          "id": "test/human/36",
+          "imgname": "4178.png",
+          "query": "How many waited in Total for 10mins?",
+          "ref": "33",
+          "before": "33",
+          "after": "14"
+        },
+        {
+          "id": "test/human/54",
+          "imgname": "10715.png",
+          "query": "Is the color of 15% segment light green?",
+          "ref": "Yes",
+          "before": "Yes",
+          "after": null
+        },
+        {
+          "id": "test/human/70",
+          "imgname": "26027711018261.png",
+          "query": "What's the value of largest bar??",
+          "ref": "93.45",
+          "before": "93.45",
+          "after": "0.9345"
+        },
+        {
+          "id": "test/human/86",
+          "imgname": "15008.png",
+          "query": "Which two values are same in the upper graph?",
+          "ref": "77",
+          "before": "77",
+          "after": "[77, 47]"
+        },
+        {
+          "id": "test/human/117",
+          "imgname": "4393.png",
+          "query": "Take the average of gray bars, multiply it by 2, is the result greater than the largest navy blue bar?",
+          "ref": "Yes",
+          "before": "Yes",
+          "after": "No"
+        },
+        {
+          "id": "test/human/127",
+          "imgname": "5593.png",
+          "query": "Is the Decrease value is two times the value of Increase?",
+          "ref": "No",
+          "before": "No",
+          "after": "Yes"
+        },
+        {
+          "id": "test/human/138",
+          "imgname": "4931.png",
+          "query": "Is the green graph represent Satisfied?",
+          "ref": "Yes",
+          "before": "Yes",
+          "after": "user"
+        },
+        {
+          "id": "test/human/144",
+          "imgname": "7018.png",
+          "query": "What's the color of graph whose largest value is 52?",
+          "ref": "Red",
+          "before": "Red",
+          "after": "Republican"
+        }
+      ]
+    },
+    "e2_vs_e1_overall": {
+      "improved": 79,
+      "regressed": 91,
+      "net_change": -12,
+      "sample_improved": [
+        {
+          "id": "test/human/33",
+          "imgname": "5417.png",
+          "query": "Is the Not at all value of Use military force wisely more than Handle an international crisis?",
+          "ref": "No",
+          "before": "Yes",
+          "after": "No"
+        },
+        {
+          "id": "test/human/38",
+          "imgname": "8597.png",
+          "query": "How many categories are there in the chart??",
+          "ref": "4",
+          "before": "3",
+          "after": "4"
+        },
+        {
+          "id": "test/human/41",
+          "imgname": "2070.png",
+          "query": "What is the product of the smallest value on the blue bar and the smallest value on the upper bar?",
+          "ref": "96",
+          "before": "0.0008",
+          "after": "96"
+        },
+        {
+          "id": "test/human/63",
+          "imgname": "11128.png",
+          "query": "What is the average of last four countries data?",
+          "ref": "50.25",
+          "before": "45.5",
+          "after": "48.5"
+        },
+        {
+          "id": "test/human/67",
+          "imgname": "4526.png",
+          "query": "What's the median value of red graph?",
+          "ref": "14.5",
+          "before": "12.4",
+          "after": "14.5"
+        },
+        {
+          "id": "test/human/77",
+          "imgname": "6734.png",
+          "query": "Is the median value of all the leftmost bars greater than 50?",
+          "ref": "Yes",
+          "before": "No",
+          "after": "Yes"
+        },
+        {
+          "id": "test/human/87",
+          "imgname": "15008.png",
+          "query": "What is the sum of the three same values in the lower graph?",
+          "ref": "141",
+          "before": "126",
+          "after": "138"
+        },
+        {
+          "id": "test/human/106",
+          "imgname": "7246.png",
+          "query": "In the Men category, one data is 70%, What is the next data ??",
+          "ref": "28",
+          "before": "79",
+          "after": "28"
+        },
+        {
+          "id": "test/human/108",
+          "imgname": "1304.png",
+          "query": "How many colors are used to represent the bar graph?",
+          "ref": "4",
+          "before": "5",
+          "after": "4"
+        },
+        {
+          "id": "test/human/123",
+          "imgname": "94253381006515.png",
+          "query": "How many types of plastic had the production lower than 30 million tonnes?",
+          "ref": "3",
+          "before": "4",
+          "after": "3"
+        }
+      ],
+      "sample_regressed": [
+        {
+          "id": "test/human/35",
+          "imgname": "OECD_SECONDARY_GRADUATION_RATE_ESP_ITA_MEX_000019.png",
+          "query": "Which line remains all time lower than the other two?",
+          "ref": "Mexico",
+          "before": "Mexico",
+          "after": "blue"
+        },
+        {
+          "id": "test/human/49",
+          "imgname": "10505.png",
+          "query": "What is the ratio of the people who approve and those who dont about Putin's handling of Corruption?",
+          "ref": "2.13",
+          "before": "2.129032258",
+          "after": "0.020833333"
+        },
+        {
+          "id": "test/human/53",
+          "imgname": "1362.png",
+          "query": "Is the median value of the light green bars greater than 45?",
+          "ref": "No",
+          "before": "No",
+          "after": null
+        },
+        {
+          "id": "test/human/54",
+          "imgname": "10715.png",
+          "query": "Is the color of 15% segment light green?",
+          "ref": "Yes",
+          "before": "Yes",
+          "after": null
+        },
+        {
+          "id": "test/human/61",
+          "imgname": "4258.png",
+          "query": "What's the sum of median value of blue and green graph?",
+          "ref": "87.5",
+          "before": "88",
+          "after": "97"
+        },
+        {
+          "id": "test/human/70",
+          "imgname": "26027711018261.png",
+          "query": "What's the value of largest bar??",
+          "ref": "93.45",
+          "before": "93.45",
+          "after": "0.9345"
+        },
+        {
+          "id": "test/human/97",
+          "imgname": "8543.png",
+          "query": "What is the median value of Japan graph from 2013 to 2015?",
+          "ref": "35",
+          "before": "35",
+          "after": "37"
+        },
+        {
+          "id": "test/human/109",
+          "imgname": "1304.png",
+          "query": "What's the median value of light blue bar?",
+          "ref": "37",
+          "before": "37",
+          "after": "27"
+        },
+        {
+          "id": "test/human/113",
+          "imgname": "65934022004372.png",
+          "query": "Total population in Africa, North America and South America is more than Europe. Is this statement correct?",
+          "ref": "No",
+          "before": "No",
+          "after": "user"
+        },
+        {
+          "id": "test/human/125",
+          "imgname": "7430.png",
+          "query": "Is the average of all the segments greater than median of all the segment?",
+          "ref": "No",
+          "before": "No",
+          "after": "user"
+        }
+      ]
+    },
+    "e2_vs_e1_human": {
+      "improved": 69,
+      "regressed": 83,
+      "net_change": -14,
+      "sample_improved": [
+        {
+          "id": "test/human/33",
+          "imgname": "5417.png",
+          "query": "Is the Not at all value of Use military force wisely more than Handle an international crisis?",
+          "ref": "No",
+          "before": "Yes",
+          "after": "No"
+        },
+        {
+          "id": "test/human/38",
+          "imgname": "8597.png",
+          "query": "How many categories are there in the chart??",
+          "ref": "4",
+          "before": "3",
+          "after": "4"
+        },
+        {
+          "id": "test/human/41",
+          "imgname": "2070.png",
+          "query": "What is the product of the smallest value on the blue bar and the smallest value on the upper bar?",
+          "ref": "96",
+          "before": "0.0008",
+          "after": "96"
+        },
+        {
+          "id": "test/human/63",
+          "imgname": "11128.png",
+          "query": "What is the average of last four countries data?",
+          "ref": "50.25",
+          "before": "45.5",
+          "after": "48.5"
+        },
+        {
+          "id": "test/human/67",
+          "imgname": "4526.png",
+          "query": "What's the median value of red graph?",
+          "ref": "14.5",
+          "before": "12.4",
+          "after": "14.5"
+        },
+        {
+          "id": "test/human/77",
+          "imgname": "6734.png",
+          "query": "Is the median value of all the leftmost bars greater than 50?",
+          "ref": "Yes",
+          "before": "No",
+          "after": "Yes"
+        },
+        {
+          "id": "test/human/87",
+          "imgname": "15008.png",
+          "query": "What is the sum of the three same values in the lower graph?",
+          "ref": "141",
+          "before": "126",
+          "after": "138"
+        },
+        {
+          "id": "test/human/106",
+          "imgname": "7246.png",
+          "query": "In the Men category, one data is 70%, What is the next data ??",
+          "ref": "28",
+          "before": "79",
+          "after": "28"
+        },
+        {
+          "id": "test/human/108",
+          "imgname": "1304.png",
+          "query": "How many colors are used to represent the bar graph?",
+          "ref": "4",
+          "before": "5",
+          "after": "4"
+        },
+        {
+          "id": "test/human/123",
+          "imgname": "94253381006515.png",
+          "query": "How many types of plastic had the production lower than 30 million tonnes?",
+          "ref": "3",
+          "before": "4",
+          "after": "3"
+        }
+      ],
+      "sample_regressed": [
+        {
+          "id": "test/human/35",
+          "imgname": "OECD_SECONDARY_GRADUATION_RATE_ESP_ITA_MEX_000019.png",
+          "query": "Which line remains all time lower than the other two?",
+          "ref": "Mexico",
+          "before": "Mexico",
+          "after": "blue"
+        },
+        {
+          "id": "test/human/49",
+          "imgname": "10505.png",
+          "query": "What is the ratio of the people who approve and those who dont about Putin's handling of Corruption?",
+          "ref": "2.13",
+          "before": "2.129032258",
+          "after": "0.020833333"
+        },
+        {
+          "id": "test/human/53",
+          "imgname": "1362.png",
+          "query": "Is the median value of the light green bars greater than 45?",
+          "ref": "No",
+          "before": "No",
+          "after": null
+        },
+        {
+          "id": "test/human/54",
+          "imgname": "10715.png",
+          "query": "Is the color of 15% segment light green?",
+          "ref": "Yes",
+          "before": "Yes",
+          "after": null
+        },
+        {
+          "id": "test/human/61",
+          "imgname": "4258.png",
+          "query": "What's the sum of median value of blue and green graph?",
+          "ref": "87.5",
+          "before": "88",
+          "after": "97"
+        },
+        {
+          "id": "test/human/70",
+          "imgname": "26027711018261.png",
+          "query": "What's the value of largest bar??",
+          "ref": "93.45",
+          "before": "93.45",
+          "after": "0.9345"
+        },
+        {
+          "id": "test/human/97",
+          "imgname": "8543.png",
+          "query": "What is the median value of Japan graph from 2013 to 2015?",
+          "ref": "35",
+          "before": "35",
+          "after": "37"
+        },
+        {
+          "id": "test/human/109",
+          "imgname": "1304.png",
+          "query": "What's the median value of light blue bar?",
+          "ref": "37",
+          "before": "37",
+          "after": "27"
+        },
+        {
+          "id": "test/human/113",
+          "imgname": "65934022004372.png",
+          "query": "Total population in Africa, North America and South America is more than Europe. Is this statement correct?",
+          "ref": "No",
+          "before": "No",
+          "after": "user"
+        },
+        {
+          "id": "test/human/125",
+          "imgname": "7430.png",
+          "query": "Is the average of all the segments greater than median of all the segment?",
+          "ref": "No",
+          "before": "No",
+          "after": "user"
+        }
+      ]
+    },
+    "e2_vs_e1_augmented": {
+      "improved": 10,
+      "regressed": 8,
+      "net_change": 2,
+      "sample_improved": [
+        {
+          "id": "test/augmented/110",
+          "imgname": "multi_col_101113.png",
+          "query": "What percentage of Russians believed that a war between the United States and Iran could lead to the Third World War?",
+          "ref": "25",
+          "before": "21",
+          "after": "25"
+        },
+        {
+          "id": "test/augmented/325",
+          "imgname": "two_col_60100.png",
+          "query": "What was the GDP per capita in Malawi in 2019?",
+          "ref": "377.72",
+          "before": "431.58",
+          "after": "377.72"
+        },
+        {
+          "id": "test/augmented/421",
+          "imgname": "multi_col_101225.png",
+          "query": "When did Moscow have the largest parc of HCVs?",
+          "ref": "May 2020",
+          "before": "May 2019",
+          "after": "May 2020"
+        },
+        {
+          "id": "test/augmented/698",
+          "imgname": "two_col_171.png",
+          "query": "What was the average annual player salary for the 2019/2020 season?",
+          "ref": "8.73",
+          "before": "5.99",
+          "after": "8.73"
+        },
+        {
+          "id": "test/augmented/793",
+          "imgname": "multi_col_20817.png",
+          "query": "How much was GameStop's net sales in Canada in dollars in 2020?",
+          "ref": "258.4",
+          "before": "344.2",
+          "after": "258.4"
+        },
+        {
+          "id": "test/augmented/797",
+          "imgname": "two_col_4104.png",
+          "query": "What was Square's net revenue in the second quarter of 2020?",
+          "ref": "1923.63",
+          "before": "940.2",
+          "after": "1905"
+        },
+        {
+          "id": "test/augmented/843",
+          "imgname": "two_col_4455.png",
+          "query": "What was the inflation rate in Albania in 2020?",
+          "ref": "1.6",
+          "before": "1.96",
+          "after": "1.6"
+        },
+        {
+          "id": "test/augmented/1056",
+          "imgname": "two_col_80657.png",
+          "query": "What was WarnerMedia's revenue in the previous year?",
+          "ref": "14.36",
+          "before": "12.15",
+          "after": "14.36"
+        },
+        {
+          "id": "test/augmented/1118",
+          "imgname": "two_col_2898.png",
+          "query": "What was the population of the world in 2019?",
+          "ref": "7.71",
+          "before": "8.1",
+          "after": "7.9"
+        },
+        {
+          "id": "test/augmented/1216",
+          "imgname": "two_col_102358.png",
+          "query": "How many yuan did Ming Yang generate in 2010?",
+          "ref": "5515.82",
+          "before": "5117.84",
+          "after": "5515.82"
+        }
+      ],
+      "sample_regressed": [
+        {
+          "id": "test/augmented/12",
+          "imgname": "multi_col_41003.png",
+          "query": "How many journalists were murdered in 2020?",
+          "ref": "32",
+          "before": "32",
+          "after": "assistant"
+        },
+        {
+          "id": "test/augmented/113",
+          "imgname": "multi_col_101266.png",
+          "query": "What was the number of uninsured adults in 2020?",
+          "ref": "24",
+          "before": "24",
+          "after": "41"
+        },
+        {
+          "id": "test/augmented/119",
+          "imgname": "multi_col_40666.png",
+          "query": "What was the percentage of male smokers in England in 2019?",
+          "ref": "23",
+          "before": "23",
+          "after": "28"
+        },
+        {
+          "id": "test/augmented/195",
+          "imgname": "two_col_4409.png",
+          "query": "Which region had the second largest number of oil and gas rigs?",
+          "ref": "Eagle Ford",
+          "before": "Eagle Ford",
+          "after": "Williston"
+        },
+        {
+          "id": "test/augmented/213",
+          "imgname": "two_col_83433.png",
+          "query": "What country came in last on the LGBT friendliness scale?",
+          "ref": "Paraguay",
+          "before": "Paraguay",
+          "after": "Uruguay"
+        },
+        {
+          "id": "test/augmented/765",
+          "imgname": "two_col_2888.png",
+          "query": "What was the GDP of the United Arab Emirates in dollars in 2019?",
+          "ref": "419.35",
+          "before": "422.22",
+          "after": "354.28"
+        },
+        {
+          "id": "test/augmented/1001",
+          "imgname": "two_col_82084.png",
+          "query": "What was Lesotho's gross domestic product in 2019?",
+          "ref": "2.29",
+          "before": "2.29",
+          "after": "2.07"
+        },
+        {
+          "id": "test/augmented/1237",
+          "imgname": "multi_col_80845.png",
+          "query": "When did the Utah Jazz's Facebook page reach 1.81 million followers?",
+          "ref": "March 2021",
+          "before": "March 2021",
+          "after": "September 2020"
+        }
+      ]
+    }
+  }
+}
