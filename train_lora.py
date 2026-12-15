@@ -175,6 +175,7 @@ def main():
     parser.add_argument("--log-every", type=int, default=20)
     parser.add_argument("--eval-every", type=int, default=200, help="Evaluate on val every N optimizer steps")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--resume-from", type=Path, default=None, help="Resume from a full training checkpoint dir")
     parser.add_argument("--dry-run-masking", action="store_true", help="Only verify masking without loading model")
     args = parser.parse_args()
 
@@ -190,7 +191,7 @@ def main():
 
     import torch
     import transformers
-    from peft import LoraConfig, get_peft_model
+    from peft import LoraConfig, PeftModel, get_peft_model
     from transformers import AutoModelForImageTextToText, get_cosine_schedule_with_warmup
 
     random.seed(args.seed)
@@ -212,15 +213,18 @@ def main():
         model.config.use_cache = False
 
     target_modules = [m.strip() for m in args.target_modules.split(",") if m.strip()]
-    lora_config = LoraConfig(
-        r=args.lora_r,
-        lora_alpha=args.lora_alpha,
-        lora_dropout=args.lora_dropout,
-        target_modules=target_modules,
-        bias="none",
-        task_type="CAUSAL_LM",
-    )
-    model = get_peft_model(model, lora_config)
+    if args.resume_from:
+        model = PeftModel.from_pretrained(model, str(args.resume_from), is_trainable=True)
+    else:
+        lora_config = LoraConfig(
+            r=args.lora_r,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=args.lora_dropout,
+            target_modules=target_modules,
+            bias="none",
+            task_type="CAUSAL_LM",
+        )
+        model = get_peft_model(model, lora_config)
     model.to(device)
     model.print_trainable_parameters()
     load_seconds = time.perf_counter() - t_load
@@ -229,7 +233,8 @@ def main():
     total_params = sum(p.numel() for p in model.parameters())
     n_trainable = sum(p.numel() for p in trainable_params)
 
-    total_opt_steps = math.ceil(len(train_samples) * args.epochs / args.grad_accum)
+    steps_per_epoch = math.ceil(len(train_samples) / args.grad_accum)
+    total_opt_steps = steps_per_epoch * args.epochs
     warmup_steps = max(1, int(total_opt_steps * args.warmup_ratio))
     optimizer = torch.optim.AdamW(trainable_params, lr=args.lr, weight_decay=args.weight_decay)
     scheduler = get_cosine_schedule_with_warmup(optimizer, warmup_steps, total_opt_steps)
@@ -250,9 +255,13 @@ def main():
         "device": device,
         "dtype": args.dtype,
         "epochs": args.epochs,
+        "steps_per_epoch": steps_per_epoch,
+        "total_opt_steps": total_opt_steps,
         "lr": args.lr,
+        "lr_scheduler": "cosine_with_warmup",
         "weight_decay": args.weight_decay,
         "warmup_ratio": args.warmup_ratio,
+        "warmup_steps": warmup_steps,
         "grad_accum": args.grad_accum,
         "lora_r": args.lora_r,
         "lora_alpha": args.lora_alpha,
@@ -263,6 +272,7 @@ def main():
         "total_params": total_params,
         "trainable_pct": round(100.0 * n_trainable / total_params, 4),
         "seed": args.seed,
+        "resumed_from": str(args.resume_from) if args.resume_from else None,
         "model_load_seconds": round(load_seconds, 2),
         "system": system_info(),
         "accelerator": accelerator_info(device),
@@ -272,22 +282,78 @@ def main():
     }
     (output_dir / "train_config.json").write_text(json.dumps(train_config, indent=2) + "\n", encoding="utf-8")
 
-    init_val_loss = evaluate_val_loss(model, processor, val_samples, args.prompt, args.enable_thinking, device)
-    print(f"[step 0] initial val_loss = {init_val_loss:.4f}", flush=True)
-    best_val_loss = init_val_loss
-    history = [{"step": 0, "epoch": 0, "val_loss": round(init_val_loss, 5)}]
+    def save_full_checkpoint(ckpt_dir, epoch_idx, sample_pos, step_idx, best_loss, hist, elapsed_s, init_loss, peak_mem):
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        model.save_pretrained(ckpt_dir)
+        processor.save_pretrained(ckpt_dir)
+        state = {
+            "epoch": epoch_idx,
+            "sample_pos": sample_pos,
+            "opt_step": step_idx,
+            "best_val_loss": best_loss,
+            "initial_val_loss": init_loss,
+            "history": hist,
+            "elapsed_train_seconds": elapsed_s,
+            "peak_memory": peak_mem,
+            "optimizer": optimizer.state_dict(),
+            "scheduler": scheduler.state_dict(),
+            "py_random_state": random.getstate(),
+            "torch_rng_state": torch.get_rng_state(),
+            "cuda_rng_state": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+        }
+        torch.save(state, ckpt_dir / "training_state.pt")
+
+    start_epoch = 1
+    resume_sample_pos = 0
+    prior_elapsed = 0.0
+    if args.resume_from:
+        state = torch.load(args.resume_from / "training_state.pt", map_location="cpu", weights_only=False)
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        random.setstate(state["py_random_state"])
+        torch.set_rng_state(state["torch_rng_state"])
+        if torch.cuda.is_available() and state.get("cuda_rng_state") is not None:
+            torch.cuda.set_rng_state_all(state["cuda_rng_state"])
+        opt_step = state["opt_step"]
+        best_val_loss = state["best_val_loss"]
+        init_val_loss = state["initial_val_loss"]
+        history = state["history"]
+        prior_elapsed = state.get("elapsed_train_seconds", 0.0)
+        peak_memory = max(state.get("peak_memory", 0.0), memory_now(device) or 0.0)
+        if state["sample_pos"] >= len(train_samples):
+            start_epoch = state["epoch"] + 1
+            resume_sample_pos = 0
+        else:
+            start_epoch = state["epoch"]
+            resume_sample_pos = state["sample_pos"]
+        print(
+            f"Resumed from {args.resume_from}: epoch={start_epoch}, sample_pos={resume_sample_pos}, "
+            f"opt_step={opt_step}, best_val_loss={best_val_loss:.4f}",
+            flush=True,
+        )
+    else:
+        init_val_loss = evaluate_val_loss(model, processor, val_samples, args.prompt, args.enable_thinking, device)
+        print(f"[step 0] initial val_loss = {init_val_loss:.4f}", flush=True)
+        best_val_loss = init_val_loss
+        history = [{"step": 0, "epoch": 0, "val_loss": round(init_val_loss, 5)}]
+        opt_step = 0
+        peak_memory = memory_now(device) or 0.0
 
     t_train = time.perf_counter()
-    opt_step = 0
     running_loss = 0.0
     running_count = 0
-    peak_memory = memory_now(device) or 0.0
+    last_eval_step = -1
+    last_val_loss = best_val_loss
+    best_step = 0
     optimizer.zero_grad()
 
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(start_epoch, args.epochs + 1):
         order = list(range(len(train_samples)))
         random.Random(args.seed + epoch).shuffle(order)
+        skip = resume_sample_pos if epoch == start_epoch else 0
         for idx, sample_idx in enumerate(order, 1):
+            if idx <= skip:
+                continue
             batch, _ = encode_training_example(
                 processor, train_samples[sample_idx], args.prompt, args.enable_thinking
             )
@@ -328,34 +394,68 @@ def main():
                     val_loss = evaluate_val_loss(
                         model, processor, val_samples, args.prompt, args.enable_thinking, device
                     )
-                    print(f"[step {opt_step}] val_loss = {val_loss:.4f} (best={best_val_loss:.4f})", flush=True)
-                    history.append({"step": opt_step, "epoch": epoch, "val_loss": round(val_loss, 5)})
+                    last_eval_step = opt_step
+                    last_val_loss = val_loss
+                    lr_now = scheduler.get_last_lr()[0]
+                    print(
+                        f"[step {opt_step}] val_loss = {val_loss:.4f} (best={best_val_loss:.4f}) lr={lr_now:.2e}",
+                        flush=True,
+                    )
+                    history.append({"step": opt_step, "epoch": epoch, "val_loss": round(val_loss, 5), "lr": lr_now})
                     if val_loss < best_val_loss:
                         best_val_loss = val_loss
+                        best_step = opt_step
                         model.save_pretrained(output_dir / "best_adapter")
                         processor.save_pretrained(output_dir / "best_adapter")
+                    save_full_checkpoint(
+                        output_dir / "checkpoint_latest",
+                        epoch, idx, opt_step, best_val_loss, history,
+                        prior_elapsed + (time.perf_counter() - t_train), init_val_loss, peak_memory,
+                    )
 
-        val_loss = evaluate_val_loss(model, processor, val_samples, args.prompt, args.enable_thinking, device)
+        if last_eval_step == opt_step:
+            val_loss = last_val_loss
+        else:
+            val_loss = evaluate_val_loss(model, processor, val_samples, args.prompt, args.enable_thinking, device)
+            last_eval_step = opt_step
+            last_val_loss = val_loss
+            history.append({"step": opt_step, "epoch": epoch, "val_loss": round(val_loss, 5), "lr": scheduler.get_last_lr()[0]})
         print(f"[end of epoch {epoch}] val_loss = {val_loss:.4f} (best={best_val_loss:.4f})", flush=True)
-        history.append({"step": opt_step, "epoch": epoch, "val_loss": round(val_loss, 5)})
         if val_loss < best_val_loss:
             best_val_loss = val_loss
+            best_step = opt_step
             model.save_pretrained(output_dir / "best_adapter")
             processor.save_pretrained(output_dir / "best_adapter")
+
+        epoch_dir = output_dir / f"epoch_{epoch}_adapter"
+        model.save_pretrained(epoch_dir)
+        processor.save_pretrained(epoch_dir)
+        save_full_checkpoint(
+            output_dir / f"checkpoint_epoch_{epoch}",
+            epoch, len(train_samples), opt_step, best_val_loss, history,
+            prior_elapsed + (time.perf_counter() - t_train), init_val_loss, peak_memory,
+        )
+        save_full_checkpoint(
+            output_dir / "checkpoint_latest",
+            epoch, len(train_samples), opt_step, best_val_loss, history,
+            prior_elapsed + (time.perf_counter() - t_train), init_val_loss, peak_memory,
+        )
 
     model.save_pretrained(output_dir / "last_adapter")
     processor.save_pretrained(output_dir / "last_adapter")
 
-    train_seconds = time.perf_counter() - t_train
+    train_seconds = prior_elapsed + (time.perf_counter() - t_train)
     summary = {
         "finished_at_utc": utc_now(),
         "optimizer_steps": opt_step,
         "initial_val_loss": round(init_val_loss, 5),
         "best_val_loss": round(best_val_loss, 5),
+        "best_val_step": best_step,
         "train_seconds": round(train_seconds, 2),
         "peak_accelerator_memory_gb": round(peak_memory, 2) if peak_memory else None,
         "best_adapter_dir": str(output_dir / "best_adapter"),
         "last_adapter_dir": str(output_dir / "last_adapter"),
+        "epoch_adapter_dirs": [str(output_dir / f"epoch_{e}_adapter") for e in range(1, args.epochs + 1)],
         "history": history,
     }
     (output_dir / "train_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

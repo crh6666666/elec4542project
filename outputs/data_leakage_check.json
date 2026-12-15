@@ -1,0 +1,46 @@
+{
+  "splits": {
+    "train_formal10k_seed42": {
+      "num_samples": 10000,
+      "unique_ids": 10000,
+      "unique_images": 6064
+    },
+    "val_formal300_seed42": {
+      "num_samples": 300,
+      "unique_ids": 300,
+      "unique_images": 272
+    },
+    "test_full2500": {
+      "num_samples": 2500,
+      "unique_ids": 2500,
+      "unique_images": 1509
+    }
+  },
+  "pairwise_checks": [
+    {
+      "pair": "train_formal10k_seed42 vs val_formal300_seed42",
+      "id_overlap": 0,
+      "imgname_overlap": 0,
+      "img_query_overlap": 0,
+      "query_text_only_overlap": 13,
+      "leakage_free": true
+    },
+    {
+      "pair": "train_formal10k_seed42 vs test_full2500",
+      "id_overlap": 0,
+      "imgname_overlap": 0,
+      "img_query_overlap": 0,
+      "query_text_only_overlap": 112,
+      "leakage_free": true
+    },
+    {
+      "pair": "val_formal300_seed42 vs test_full2500",
+      "id_overlap": 0,
+      "imgname_overlap": 0,
+      "img_query_overlap": 0,
+      "query_text_only_overlap": 3,
+      "leakage_free": true
+    }
+  ],
+  "all_leakage_free": true
+}
