@@ -1,0 +1,179 @@
+{
+  "experiments": [
+    {
+      "key": "baseline",
+      "label": "Original Qwen3.5-2B",
+      "train_samples": 0,
+      "epochs": 0,
+      "lora_r": 0,
+      "lora_alpha": 0,
+      "trainable_params": 0,
+      "trainable_pct": 0.0,
+      "overall": {
+        "total": 2500,
+        "correct": 1729,
+        "incorrect": 771,
+        "accuracy": 0.6916
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 705,
+        "incorrect": 545,
+        "accuracy": 0.564
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1024,
+        "incorrect": 226,
+        "accuracy": 0.8192
+      },
+      "missing_predictions": 0,
+      "val300_acc": 0.65,
+      "best_val_loss": 0.38003,
+      "train_seconds": 0.0,
+      "peak_train_vram_gb": null,
+      "mean_infer_latency_s": 0.183,
+      "peak_infer_vram_gb": 4.39
+    },
+    {
+      "key": "exp1_10k_e1_r16",
+      "label": "Exp 1 (10k, 1ep, r=16)",
+      "train_samples": 10000,
+      "epochs": 1,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "trainable_params": 15073280,
+      "trainable_pct": 0.6764,
+      "overall": {
+        "total": 2500,
+        "correct": 2130,
+        "incorrect": 370,
+        "accuracy": 0.852
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 944,
+        "incorrect": 306,
+        "accuracy": 0.7552
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1186,
+        "incorrect": 64,
+        "accuracy": 0.9488
+      },
+      "missing_predictions": 0,
+      "val300_acc": null,
+      "best_val_loss": 0.21447,
+      "train_seconds": 2841.41,
+      "peak_train_vram_gb": 27.98,
+      "mean_infer_latency_s": 0.225,
+      "peak_infer_vram_gb": 4.53
+    },
+    {
+      "key": "exp2_10k_e2_r16",
+      "label": "Exp 2 (10k, 2ep, r=16)",
+      "train_samples": 10000,
+      "epochs": 2,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "trainable_params": 15073280,
+      "trainable_pct": 0.6764,
+      "overall": {
+        "total": 2500,
+        "correct": 2118,
+        "incorrect": 382,
+        "accuracy": 0.8472
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 930,
+        "incorrect": 320,
+        "accuracy": 0.744
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1188,
+        "incorrect": 62,
+        "accuracy": 0.9504
+      },
+      "missing_predictions": 6,
+      "val300_acc": 0.85,
+      "best_val_loss": 0.21354,
+      "train_seconds": 5209.33,
+      "peak_train_vram_gb": 27.98,
+      "mean_infer_latency_s": 0.272,
+      "peak_infer_vram_gb": 4.53
+    },
+    {
+      "key": "exp3_full28k_e1_r16",
+      "label": "Exp 3 (28.3k, 1ep, r=16)",
+      "train_samples": 28299,
+      "epochs": 1,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "trainable_params": 15073280,
+      "trainable_pct": 0.6764,
+      "overall": {
+        "total": 2500,
+        "correct": 2145,
+        "incorrect": 355,
+        "accuracy": 0.858
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 955,
+        "incorrect": 295,
+        "accuracy": 0.764
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1190,
+        "incorrect": 60,
+        "accuracy": 0.952
+      },
+      "missing_predictions": 0,
+      "val300_acc": 0.8533,
+      "best_val_loss": 0.20894,
+      "train_seconds": 7408.25,
+      "peak_train_vram_gb": 27.97,
+      "mean_infer_latency_s": 0.23,
+      "peak_infer_vram_gb": 4.53
+    },
+    {
+      "key": "exp4_10k_e1_r32",
+      "label": "Exp 4 (10k, 1ep, r=32)",
+      "train_samples": 10000,
+      "epochs": 1,
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "trainable_params": 30146560,
+      "trainable_pct": 1.3438,
+      "overall": {
+        "total": 2500,
+        "correct": 2141,
+        "incorrect": 359,
+        "accuracy": 0.8564
+      },
+      "test_human": {
+        "total": 1250,
+        "correct": 959,
+        "incorrect": 291,
+        "accuracy": 0.7672
+      },
+      "test_augmented": {
+        "total": 1250,
+        "correct": 1182,
+        "incorrect": 68,
+        "accuracy": 0.9456
+      },
+      "missing_predictions": 0,
+      "val300_acc": 0.8567,
+      "best_val_loss": 0.21843,
+      "train_seconds": 2557.83,
+      "peak_train_vram_gb": 28.23,
+      "mean_infer_latency_s": 0.558,
+      "peak_infer_vram_gb": 4.58
+    }
+  ]
+}
